@@ -20,13 +20,19 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Render-2496ED?logo=docker&logoColor=white)
 
-[**🌐 Live Demo — jobpick.onrender.com**](https://jobpick.onrender.com)
+[**🌐 Live Demo — jobpick.onrender.com**](https://jobpick.onrender.com) · [**🎯 포트폴리오 · 온라인 발표 — fsclass-n.github.io/jobpick**](https://fsclass-n.github.io/jobpick/)
 
 `팀 프로젝트` 박미금(조장) · 이오리 · 김모란 · 홍기흥
 
 </div>
 
 ---
+
+## 🎯 포트폴리오 · 온라인 발표
+
+### **https://fsclass-n.github.io/jobpick/**
+
+10분 발표·시연 영상과 3분 하이라이트, 핵심 기능·개발 로그를 한 페이지에서 확인할 수 있습니다. 썸네일을 누르면 그 자리에서 바로 재생됩니다.
 
 ## 📌 Overview
 
@@ -109,8 +115,6 @@
 | - | **Journey** `/journey` | Pick Score와 추이, 여정 진행률 | ✅ |
 | - | **Admin** `/admin` | 통계, 공고 CRUD, 수집 실행, 회원·권한 관리 | ✅ |
 
-상세 요구사항: [docs/산출물/요구사항_명세서.md](docs/산출물/요구사항_명세서.md)
-
 ## 🧰 Tech Stack
 
 | 구분 | 스택 |
@@ -189,6 +193,7 @@ Netlify·Render가 GitHub 연동으로 직접 빌드하며(`netlify.toml`, `rend
 
 | 구분 | URL |
 | :--- | :--- |
+| 포트폴리오 · 온라인 발표 (GitHub Pages) | https://fsclass-n.github.io/jobpick/ |
 | Demo (Netlify) | https://jobpick.netlify.app |
 | Frontend (Render) | https://jobpick.onrender.com |
 | API (Render · Swagger) | https://jobpick-api.onrender.com/docs |

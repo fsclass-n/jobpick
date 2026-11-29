@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>jobpick · 팀 포트폴리오 | AI × RPA 맞춤형 커리어 컨설팅</title>
+  <meta name="description" content="RPA가 채용 공고를 수집하면 생성형 AI가 자소서와 대조해 합격 가능성을 분석하고 수정 가이드를 써 주는 맞춤형 커리어 컨설팅 플랫폼 jobpick 포트폴리오." />
+  <meta name="author" content="jobpick 팀 (박미금 · 이오리 · 김모란 · 홍기흥)" />
+  <meta name="theme-color" content="#0b0c26" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="jobpick · AI × RPA 커리어 컨설팅" />
+  <meta property="og:description" content="공고를 고르는 서비스가 아니라, 합격까지의 거리를 줄여 주는 커리어 코치" />
+  <meta property="og:url" content="https://fsclass-n.github.io/jobpick/" />
+  <link rel="icon" href="frontend/public/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0b0c26; --bg2: #0f1033; --panel: #171943; --panel2: #1d2050;
+      --ink: #f2f3ff; --ink2: #a7abc9; --muted: #71769c; --line: rgba(255, 255, 255, 0.1);
+      --mint: #19d3a2; --mint-d: #0b8a68; --coral: #ff5a3c; --violet: #6c6cf5; --sky: #8fa1ff; --gold: #f4b740;
+      --paper: #f5f5fa; --paper-ink: #0f1033; --paper-sub: #6b6f8a; --paper-line: #e6e7f0;
+      --shadow: 0 30px 70px rgba(0, 0, 0, 0.5); --glow-m: 0 0 40px rgba(25, 211, 162, 0.25); --glow-c: 0 0 40px rgba(255, 90, 60, 0.22);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --display: "Space Grotesk", "Pretendard Variable", sans-serif;
+      --body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --mono: "IBM Plex Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--body); color: var(--ink); line-height: 1.65; word-break: keep-all; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+      background: var(--bg);
+      background-image:
+        radial-gradient(900px 500px at 85% -5%, rgba(108, 108, 245, 0.16), transparent 60%),
+        radial-gradient(700px 500px at -10% 30%, rgba(25, 211, 162, 0.09), transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, video { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 8px; }
+    h1, h2, h3, h4, .display { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.18; }
+    .container { width: min(1200px, 100% - 40px); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+    .mint { color: var(--mint); } .coral { color: var(--coral); }
+
+    /* ---------- header ---------- */
+    #progress { position: fixed; top: 0; left: 0; z-index: 80; height: 3px; width: 0;
+      background: linear-gradient(90deg, var(--mint), var(--violet), var(--coral)); }
+    header.site { position: sticky; top: 0; z-index: 60; transition: background 0.3s, box-shadow 0.3s; }
+    header.site.scrolled { background: rgba(11, 12, 38, 0.82); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .nav { display: flex; align-items: center; gap: 14px; height: 66px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 23px; }
+    .logo-mark { width: 36px; height: 36px; border-radius: 11px; background: var(--bg2); border: 1px solid var(--line); display: grid; place-items: center; color: var(--coral); box-shadow: var(--glow-c); }
+    .logo .pick { color: var(--mint); }
+    .nav-links { margin-left: auto; display: flex; gap: 2px; }
+    .nav-links a { position: relative; padding: 8px 13px; font-weight: 600; font-size: 14.5px; color: var(--ink2); border-radius: 10px; transition: color 0.2s; }
+    .nav-links a::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--mint);
+      transform: scaleX(0); transition: transform 0.3s var(--ease); }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .nav-links a.active::after, .nav-links a:hover::after { transform: scaleX(1); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 22px; border-radius: 14px; font-weight: 700; font-size: 15px;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.2s; white-space: nowrap; }
+    .btn:active { transform: scale(0.97); }
+    .btn-mint { background: var(--mint); color: #04140e; box-shadow: var(--glow-m); }
+    .btn-mint:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(25, 211, 162, 0.4); }
+    .btn-coral { background: var(--coral); color: #fff; box-shadow: var(--glow-c); }
+    .btn-coral:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(255, 90, 60, 0.4); }
+    .btn-ghost { border: 1px solid var(--line); color: var(--ink); background: rgba(255, 255, 255, 0.04); }
+    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
+    .btn-dark { background: var(--bg2); color: #fff; border: 1px solid var(--line); }
+    .nav-cta { margin-left: 8px; padding: 10px 18px; font-size: 14px; }
+    .burger { display: none; margin-left: auto; width: 46px; height: 46px; border-radius: 14px; position: relative; background: var(--panel); border: 1px solid var(--line); }
+    .burger span { position: absolute; left: 12px; width: 20px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 0.3s var(--ease), opacity 0.2s, top 0.3s var(--ease); }
+    .burger span:nth-child(1) { top: 15px; } .burger span:nth-child(2) { top: 21px; } .burger span:nth-child(3) { top: 27px; }
+    .burger.open span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; transform: translateX(10px); }
+    .burger.open span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+    .drawer-bg { position: fixed; inset: 0; z-index: 64; background: rgba(4, 5, 20, 0.6); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .drawer { position: fixed; top: 0; right: 0; z-index: 65; width: min(84%, 340px); height: 100dvh; background: var(--bg2); border-left: 1px solid var(--line);
+      transform: translateX(100%); transition: transform 0.35s var(--ease); padding: 90px 18px 24px; display: flex; flex-direction: column; gap: 6px; }
+    .drawer a { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; font-weight: 700; }
+    .drawer a i { width: 22px; color: var(--mint); }
+    .drawer a:hover, .drawer a.active { background: rgba(255, 255, 255, 0.05); }
+    body.menu-open .drawer { transform: none; } body.menu-open .drawer-bg { opacity: 1; pointer-events: auto; } body.menu-open { overflow: hidden; }
+
+    /* ---------- hero ---------- */
+    .hero { padding: 72px 0 84px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 460px; gap: 56px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(25, 211, 162, 0.35);
+      background: rgba(25, 211, 162, 0.08); font-weight: 700; font-size: 13px; color: var(--mint); }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); animation: blink 1.6s infinite; }
+    @keyframes blink { 50% { opacity: 0.3; } }
+    .hero h1 { font-size: clamp(54px, 7.6vw, 96px); font-weight: 700; margin: 22px 0 6px; }
+    .hero h1 .pick { background: linear-gradient(92deg, var(--mint), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero .tag { font-family: var(--display); font-size: clamp(19px, 2.3vw, 25px); color: var(--ink); font-weight: 500; }
+    .hero .tag mark { background: linear-gradient(transparent 62%, rgba(255, 90, 60, 0.4) 62%); color: inherit; padding: 0 3px; }
+    .lead { margin-top: 16px; max-width: 560px; color: var(--ink2); font-size: 16.5px; }
+    .sources { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .sources span { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid var(--line); background: var(--panel); color: var(--ink2); }
+    .sources span i { font-size: 11px; }
+    .ctas { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .team { margin-top: 26px; display: flex; align-items: center; gap: 12px; color: var(--ink2); font-size: 14px; }
+    .team .avs { display: flex; }
+    .team .avs span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800;
+      border: 2px solid var(--bg); margin-left: -8px; }
+    .team .avs span:first-child { margin-left: 0; }
+    .team .avs span:nth-child(1) { background: var(--mint); color: #04140e; }
+    .team .avs span:nth-child(2) { background: var(--violet); color: #fff; }
+    .team .avs span:nth-child(3) { background: var(--coral); color: #fff; }
+    .team .avs span:nth-child(4) { background: var(--gold); color: #241a04; }
+
+    /* hero console — Pick Score 대시보드 */
+    .console { position: relative; border-radius: 22px; background: linear-gradient(165deg, var(--panel2), var(--panel)); border: 1px solid var(--line);
+      box-shadow: var(--shadow); padding: 22px 24px 26px; }
+    .console::before { content: ""; position: absolute; inset: -1px; border-radius: 23px; padding: 1px; pointer-events: none;
+      background: linear-gradient(140deg, rgba(25, 211, 162, 0.5), transparent 30%, transparent 70%, rgba(255, 90, 60, 0.45));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .console .bar { display: flex; align-items: center; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .console .bar i { width: 11px; height: 11px; border-radius: 50%; }
+    .console .bar i:nth-child(1) { background: var(--coral); } .console .bar i:nth-child(2) { background: var(--gold); } .console .bar i:nth-child(3) { background: var(--mint); }
+    .console .bar b { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .score { display: flex; align-items: center; gap: 18px; padding: 20px 0 14px; }
+    .dial { position: relative; width: 118px; height: 118px; flex: none; }
+    .dial svg { transform: rotate(-90deg); }
+    .dial .arc-bg { stroke: rgba(255, 255, 255, 0.08); }
+    .dial .arc { stroke: url(#gradDial); stroke-linecap: round; stroke-dasharray: 314; stroke-dashoffset: 314; transition: stroke-dashoffset 1.6s var(--ease); }
+    .dial .num { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 34px; font-weight: 700; color: var(--mint); }
+    .dial .num small { display: block; font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.14em; margin-top: 3px; }
+    .score .meta b { display: block; font-family: var(--display); font-size: 19px; }
+    .score .meta p { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+    .metric { margin-top: 12px; }
+    .metric .row { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
+    .metric .row b { font-weight: 700; } .metric .row span { font-family: var(--mono); color: var(--muted); }
+    .metric .track { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+    .metric .fill { display: block; height: 100%; width: 0; border-radius: 4px; transition: width 1.4s var(--ease); }
+    .metric.m1 .fill { background: linear-gradient(90deg, var(--violet), var(--sky)); }
+    .metric.m2 .fill { background: linear-gradient(90deg, var(--mint-d), var(--mint)); }
+    .metric.m3 .fill { background: linear-gradient(90deg, #c23f27, var(--coral)); }
+    .console .hint { margin-top: 18px; padding: 11px 14px; border-radius: 12px; background: rgba(25, 211, 162, 0.08); border: 1px dashed rgba(25, 211, 162, 0.3);
+      font-size: 12.5px; color: var(--mint); }
+    @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+    .chip-float { position: absolute; z-index: 2; padding: 8px 13px; border-radius: 12px; font-size: 12px; font-weight: 800; background: var(--panel2);
+      border: 1px solid var(--line); box-shadow: var(--shadow); animation: floaty 6s ease-in-out infinite; }
+    .chip-float.a { right: -14px; top: 34px; color: var(--mint); }
+    .chip-float.b { left: -18px; bottom: 150px; color: var(--coral); animation-delay: 1.4s; }
+
+    /* pipeline strip */
+    .pipe { border-block: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); }
+    .pipe .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; padding: 18px 0; }
+    .pipe .node { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink2); }
+    .pipe .node i { color: var(--mint); }
+    .pipe .arr { color: var(--muted); font-size: 12px; }
+
+    /* ---------- sections ---------- */
+    section.block { padding: 100px 0; position: relative; }
+    .sec-head { max-width: 780px; margin-bottom: 44px; }
+    .sec-head.center { text-align: center; margin-inline: auto; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: 0.16em; color: var(--mint); text-transform: uppercase; }
+    .sec-head h2 { font-size: clamp(30px, 4.2vw, 46px); margin-top: 8px; }
+    .sec-head p { margin-top: 12px; color: var(--ink2); font-size: 16.5px; }
+
+    /* ---------- problem ---------- */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pcard { position: relative; padding: 26px 24px; border-radius: 18px; background: linear-gradient(165deg, var(--panel2), var(--panel));
+      border: 1px solid var(--line); overflow: hidden; transition: transform 0.35s var(--ease), border-color 0.3s; }
+    .pcard:hover { transform: translateY(-6px); border-color: rgba(25, 211, 162, 0.4); }
+    .pcard .glow { position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; filter: blur(46px); opacity: 0.35; }
+    .pcard:nth-child(1) .glow { background: var(--violet); } .pcard:nth-child(2) .glow { background: var(--mint); } .pcard:nth-child(3) .glow { background: var(--coral); }
+    .pcard .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 19px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--mint); }
+    .pcard h3 { font-size: 20px; margin: 14px 0 7px; }
+    .pcard p { color: var(--ink2); font-size: 14.5px; }
+    .bigquote { margin: 60px auto 0; max-width: 880px; text-align: center; font-family: var(--display); font-size: clamp(24px, 3.4vw, 38px); line-height: 1.35; }
+    .bigquote mark { background: linear-gradient(transparent 62%, rgba(25, 211, 162, 0.35) 62%); color: inherit; padding: 0 4px; }
+
+    /* ---------- video stage ---------- */
+    .stage-wrap { max-width: 1280px; }
+    .stage { position: relative; border-radius: 24px; padding: 16px; background: linear-gradient(160deg, #131538, #0d0e2c); border: 1px solid var(--line);
+      box-shadow: var(--shadow); }
+    .stage::before { content: ""; position: absolute; inset: -1px; border-radius: 25px; padding: 1px; pointer-events: none;
+      background: linear-gradient(140deg, rgba(108, 108, 245, 0.55), transparent 35%, transparent 65%, rgba(25, 211, 162, 0.5));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .media { position: relative; aspect-ratio: 16 / 9; border-radius: 15px; overflow: hidden; background: #05061a; isolation: isolate; }
+    .media .thumb { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.35s var(--ease);
+      background: radial-gradient(700px 380px at 30% 20%, rgba(108, 108, 245, 0.35), transparent 65%), radial-gradient(500px 300px at 90% 90%, rgba(25, 211, 162, 0.22), transparent 60%), #0d0f30; }
+    .media .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .media .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 6, 26, 0.08), rgba(5, 6, 26, 0.55)); }
+    .media .thumb:hover img { transform: scale(1.03); }
+    .media .thumb-title { position: absolute; z-index: 1; left: 0; right: 0; bottom: 54px; text-align: center; padding: 0 20px;
+      font-family: var(--display); font-size: clamp(17px, 2.2vw, 26px); color: rgba(255, 255, 255, 0.9); text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6); }
+    .play { position: absolute; z-index: 2; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--mint); color: #04140e; font-size: 28px; border: 4px solid rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 0 rgba(25, 211, 162, 0.55);
+      animation: pulse 2.2s infinite; transition: transform 0.25s var(--ease); }
+    .play i { margin-left: 5px; }
+    .media .thumb:hover .play { transform: scale(1.08); }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 22px rgba(25, 211, 162, 0); } 100% { box-shadow: 0 0 0 0 rgba(25, 211, 162, 0); } }
+    .media .label { position: absolute; z-index: 2; left: 16px; bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: rgba(5, 6, 26, 0.72); color: #fff; backdrop-filter: blur(4px); }
+    .pill.t { background: var(--coral); }
+    .media video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; opacity: 0; transition: opacity 0.4s; }
+    .media.playing video { opacity: 1; } .media.playing .thumb { opacity: 0; pointer-events: none; }
+    .media .close { position: absolute; z-index: 4; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 12px; display: none; place-items: center; background: rgba(5, 6, 26, 0.7); color: #fff; }
+    .media.playing .close { display: grid; }
+    .media .spinner { position: absolute; z-index: 3; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%;
+      border: 5px solid rgba(255, 255, 255, 0.18); border-top-color: var(--mint); animation: spin 0.9s linear infinite; display: none; }
+    .media.loading .spinner { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .media .endcap, .media .err { position: absolute; z-index: 5; inset: 0; display: none; place-items: center; text-align: center; padding: 18px; background: rgba(9, 10, 34, 0.92); color: #fff; }
+    .media.ended .endcap, .media.failed .err { display: grid; }
+    .endcap .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .playlist { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 30px; }
+    .playlist button { display: flex; align-items: baseline; gap: 10px; padding: 10px 8px; text-align: left; color: var(--ink2); border-radius: 10px; transition: background 0.2s, color 0.2s; }
+    .playlist button:hover { background: rgba(255, 255, 255, 0.05); color: var(--ink); }
+    .playlist button.on { color: var(--mint); }
+    .playlist .t { font-family: var(--mono); font-size: 13px; color: var(--mint); }
+    .playlist .dots { flex: 1; border-bottom: 1px dashed rgba(255, 255, 255, 0.18); transform: translateY(-4px); }
+    .playlist .n { font-weight: 600; font-size: 14.5px; }
+    .hl { margin-top: 56px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; }
+    .hl .media { border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .hl .play { width: 66px; height: 66px; margin: -33px 0 0 -33px; font-size: 20px; }
+    .hl-text h3 { font-size: clamp(24px, 3vw, 32px); }
+    .hl-text > p { color: var(--ink2); margin-top: 8px; }
+    .scenes { list-style: none; margin-top: 18px; display: grid; gap: 8px; counter-reset: c; }
+    .scenes li { counter-increment: c; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+    .scenes li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono); color: var(--mint); font-size: 12.5px; }
+    .scenes li span { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    /* ---------- journey (light section) ---------- */
+    .light { background: var(--paper); color: var(--paper-ink); }
+    .light .sec-head p { color: var(--paper-sub); }
+    .light .kicker { color: var(--mint-d); }
+    .rail-track { position: relative; margin-top: 10px; }
+    .rail-track::before { content: ""; position: absolute; left: 4%; right: 4%; top: 33px; height: 2px; background: linear-gradient(90deg, var(--mint), var(--violet), var(--coral)); opacity: 0.5; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; position: relative; }
+    .jstep { text-align: center; }
+    .jstep .pin { position: relative; z-index: 1; width: 66px; height: 66px; margin: 0 auto; border-radius: 20px; display: grid; place-items: center; font-size: 22px;
+      background: #fff; border: 2px solid var(--paper-line); color: var(--violet); box-shadow: 0 10px 26px rgba(15, 16, 51, 0.1); transition: transform 0.35s var(--ease), border-color 0.3s; }
+    .jstep:hover .pin { transform: translateY(-5px); border-color: var(--mint); color: var(--mint-d); }
+    .jstep .no { display: inline-block; margin-top: 12px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; color: var(--mint-d); }
+    .jstep h3 { font-size: 19px; margin-top: 4px; }
+    .jstep p { color: var(--paper-sub); font-size: 13.5px; margin-top: 5px; }
+    .formula-bar { margin-top: 48px; padding: 26px 30px; border-radius: 20px; background: #fff; border: 1px solid var(--paper-line); box-shadow: 0 16px 40px rgba(15, 16, 51, 0.08); }
+    .formula-bar h3 { font-size: 21px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .formula-bar h3 .mono { font-size: 13px; color: var(--paper-sub); font-weight: 500; }
+    .fbar { display: flex; height: 18px; border-radius: 9px; overflow: hidden; margin-top: 16px; background: var(--paper-line); }
+    .fbar span { display: block; height: 100%; width: 0; transition: width 1.2s var(--ease); }
+    .fbar .s1 { background: var(--violet); } .fbar .s2 { background: var(--mint); } .fbar .s3 { background: var(--coral); }
+    .fleg { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 13.5px; color: var(--paper-sub); }
+    .fleg b { color: var(--paper-ink); }
+    .fleg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+
+    /* ---------- features ---------- */
+    .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feat { padding: 24px 22px; border-radius: 18px; background: linear-gradient(165deg, var(--panel2), var(--panel)); border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 9px; transition: transform 0.35s var(--ease), border-color 0.3s; }
+    .feat:hover { transform: translateY(-6px); border-color: rgba(143, 161, 255, 0.5); }
+    .feat .top { display: flex; align-items: center; gap: 10px; }
+    .feat .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 16px; background: rgba(108, 108, 245, 0.16); color: var(--sky); }
+    .feat .badge { margin-left: auto; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; padding: 4px 9px; border-radius: 7px; background: rgba(25, 211, 162, 0.12); color: var(--mint); }
+    .feat h3 { font-size: 18.5px; }
+    .feat p { color: var(--ink2); font-size: 14px; }
+    .feat .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .feat .tags span { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); color: var(--ink2); }
+    .feat .seek { margin-top: auto; padding-top: 8px; align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; font-weight: 700; font-size: 13.5px; color: var(--mint); }
+    .feat .seek i { transition: transform 0.25s var(--ease); }
+    .feat .seek:hover i { transform: translateX(4px); }
+
+    /* ---------- decision log ---------- */
+    .logs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .log { border-radius: 18px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; transition: transform 0.35s var(--ease); }
+    .log:hover { transform: translateY(-5px); }
+    .log .head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .log .head .lv { color: var(--gold); }
+    .log .body { padding: 18px; }
+    .log h3 { font-size: 18px; margin-bottom: 12px; }
+    .log dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); margin-top: 10px; }
+    .log dd { font-size: 13.5px; color: var(--ink2); margin-top: 3px; }
+    .log dd.ok { color: var(--mint); font-weight: 600; }
+    .log .resolved { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--mint);
+      padding: 4px 10px; border-radius: 7px; border: 1px solid rgba(25, 211, 162, 0.35); }
+
+    /* ---------- links ---------- */
+    .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .lnk { display: flex; gap: 15px; align-items: center; padding: 20px 22px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line);
+      transition: transform 0.3s var(--ease), border-color 0.3s; }
+    .lnk:hover { transform: translateY(-4px); border-color: rgba(25, 211, 162, 0.45); }
+    .lnk .ic { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 19px; background: linear-gradient(135deg, var(--violet), var(--mint)); color: #fff; }
+    .lnk b { display: block; font-size: 15.5px; } .lnk small { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+    .try { margin-top: 26px; padding: 20px 26px; border-radius: 18px; background: linear-gradient(120deg, rgba(25, 211, 162, 0.1), rgba(108, 108, 245, 0.1));
+      border: 1px solid rgba(25, 211, 162, 0.3); display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; font-size: 14.5px; }
+    .try code { font-family: var(--mono); background: rgba(255, 255, 255, 0.08); padding: 3px 9px; border-radius: 7px; color: var(--mint); }
+    footer.site { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--muted); font-size: 13.5px; }
+    footer .row { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+    #toTop { position: fixed; right: 20px; bottom: 20px; z-index: 50; width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--mint); color: #04140e; box-shadow: var(--glow-m); opacity: 0; transform: translateY(16px); pointer-events: none; transition: all 0.3s var(--ease); }
+    #toTop.show { opacity: 1; transform: none; pointer-events: auto; }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.08s; } .d2 { transition-delay: 0.16s; }
+
+    @media (max-width: 1080px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .console { max-width: 520px; margin-inline: auto; }
+      .cards, .feats, .logs, .links { grid-template-columns: repeat(2, 1fr); }
+      .hl { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); gap: 26px 16px; }
+      .rail-track::before { display: none; }
+      .playlist { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .burger { display: block; }
+    }
+    @media (max-width: 640px) {
+      section.block { padding: 72px 0; }
+      .cards, .feats, .logs, .links, .playlist, .steps-grid { grid-template-columns: 1fr; }
+      .play { width: 66px; height: 66px; margin: -33px 0 0 -33px; font-size: 20px; }
+      .chip-float { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+      .metric .fill, .fbar span { width: var(--w) !important; }
+      .dial .arc { stroke-dashoffset: var(--off) !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+  <header class="site">
+    <div class="container nav">
+      <a href="#home" class="logo" aria-label="jobpick 포트폴리오 처음으로"><span class="logo-mark"><i class="fa-solid fa-user-tie"></i></span>job<span class="pick">pick</span></a>
+      <nav class="nav-links" aria-label="섹션 이동"></nav>
+      <a class="btn btn-mint nav-cta" href="#video"><i class="fa-solid fa-circle-play"></i>온라인 발표 보기</a>
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="drawer-bg" id="drawerBg"></div>
+  <aside class="drawer" id="drawer" aria-label="모바일 메뉴"></aside>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow"><span class="dot"></span>AI × RPA 맞춤형 커리어 컨설팅 · 실제 운영 중</span>
+          <h1>job<span class="pick">pick</span></h1>
+          <p class="tag">공고를 고르는 서비스가 아니라,<br /><mark>합격까지의 거리</mark>를 줄여 주는 커리어 코치</p>
+          <p class="lead">공공 API로 실제 채용 공고를 수집하고, 생성형 AI가 공고의 자격요건·우대사항·인재상을 내 자소서와 대조해 Pick Score로 합격 거리를 계산합니다. 매칭 → 갭 분석 → 자소서 리라이팅 → 모의면접이 하나의 여정으로 이어집니다.</p>
+          <div class="sources" aria-label="실제 공고 수집 소스">
+            <span><i class="fa-solid fa-building-columns"></i>나라일터 공공 API</span>
+            <span><i class="fa-solid fa-city"></i>서울 일자리플러스센터</span>
+            <span><i class="fa-solid fa-map-pin"></i>경기 잡아바(경기데이터드림)</span>
+          </div>
+          <div class="ctas">
+            <a class="btn btn-mint" href="https://jobpick.onrender.com" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i>라이브 서비스</a>
+            <a class="btn btn-ghost" href="#video"><i class="fa-solid fa-circle-play"></i>온라인 발표 보기</a>
+            <a class="btn btn-ghost" href="https://github.com/fsclass-n/jobpick" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
+          </div>
+          <div class="team">
+            <div class="avs"><span>박</span><span>이</span><span>김</span><span>홍</span></div>
+            <span>박미금(조장) · 이오리 · 김모란 · 홍기흥 — 4인 팀 프로젝트</span>
+          </div>
+        </div>
+
+        <div class="reveal d1" style="position:relative">
+          <span class="chip-float a"><i class="fa-solid fa-crosshairs"></i> 목표 공고 설정</span>
+          <span class="chip-float b"><i class="fa-solid fa-robot"></i> Gemini 분석</span>
+          <div class="console" aria-label="Pick Score 대시보드 미리보기">
+            <div class="bar"><i></i><i></i><i></i><b>PICK SCORE / journey</b></div>
+            <div class="score">
+              <div class="dial">
+                <svg width="118" height="118" viewBox="0 0 118 118" aria-hidden="true">
+                  <defs><linearGradient id="gradDial" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19d3a2"/><stop offset="1" stop-color="#8fa1ff"/></linearGradient></defs>
+                  <circle class="arc-bg" cx="59" cy="59" r="50" fill="none" stroke-width="11"/>
+                  <circle class="arc" id="dialArc" cx="59" cy="59" r="50" fill="none" stroke-width="11"/>
+                </svg>
+                <div class="num"><div><span id="dialNum">0</span><small>PICK SCORE</small></div></div>
+              </div>
+              <div class="meta"><b>합격선 80점까지</b><p id="dialGap">80점 남음 · 여정을 시작하세요</p></div>
+            </div>
+            <div class="metric m1"><div class="row"><b>서류 적합도</b><span>50%</span></div><div class="track"><i class="fill" style="--w:62%"></i></div></div>
+            <div class="metric m2"><div class="row"><b>역량 커버리지</b><span>30%</span></div><div class="track"><i class="fill" style="--w:48%"></i></div></div>
+            <div class="metric m3"><div class="row"><b>면접 준비도</b><span>20%</span></div><div class="track"><i class="fill" style="--w:55%"></i></div></div>
+            <div class="hint"><i class="fa-solid fa-lightbulb"></i> Pick Score = 서류 적합도 50% + 역량 커버리지 30% + 면접 준비도 20%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- pipeline strip -->
+    <div class="pipe" aria-label="데이터 파이프라인"><div class="container">
+      <span class="node"><i class="fa-solid fa-satellite-dish"></i>공공 API 수집</span><span class="arr"><i class="fa-solid fa-angle-right"></i></span>
+      <span class="node"><i class="fa-solid fa-filter"></i>개발직 필터 · 스킬 추출</span><span class="arr"><i class="fa-solid fa-angle-right"></i></span>
+      <span class="node"><i class="fa-solid fa-database"></i>external_id upsert</span><span class="arr"><i class="fa-solid fa-angle-right"></i></span>
+      <span class="node"><i class="fa-solid fa-wand-magic-sparkles"></i>Gemini 정형화</span><span class="arr"><i class="fa-solid fa-angle-right"></i></span>
+      <span class="node"><i class="fa-solid fa-bullseye"></i>적합도 · Pick Score</span>
+    </div></div>
+
+    <!-- ================= PROBLEM ================= -->
+    <section class="block" id="why">
+      <div class="container">
+        <div class="sec-head center reveal">
+          <span class="kicker"><i class="fa-solid fa-circle-question"></i>THE PROBLEM</span>
+          <h2>공고와 자소서 사이, 감으로 메우던 거리</h2>
+          <p>수집도 비교도 사람이 하던 구간을 RPA와 AI가 이어 줍니다.</p>
+        </div>
+        <div class="cards">
+          <article class="pcard reveal"><span class="glow"></span><span class="ic"><i class="fa-solid fa-layer-group"></i></span><h3>흩어진 공고</h3><p>나라일터·지자체 포털·민간 채용 사이트에 흩어진 공고를 매번 찾아다녀야 합니다.</p></article>
+          <article class="pcard reveal d1"><span class="glow"></span><span class="ic"><i class="fa-solid fa-scale-unbalanced"></i></span><h3>감으로 하는 자소서</h3><p>공고의 자격요건·우대사항·인재상과 내 이력이 얼마나 맞는지 객관적으로 알기 어렵습니다.</p></article>
+          <article class="pcard reveal d2"><span class="glow"></span><span class="ic"><i class="fa-solid fa-person-chalkboard"></i></span><h3>연습 없는 면접</h3><p>서류를 고쳐도 면접에서 꼬리 질문에 무너지면, 준비가 끊긴 채 끝납니다.</p></article>
+        </div>
+        <p class="bigquote reveal">수집은 <mark>RPA</mark>가, 비교와 첨삭은 <mark>AI</mark>가,<br />걷는 건 구직자가.</p>
+      </div>
+    </section>
+
+    <!-- ================= VIDEO ================= -->
+    <section class="block" id="video" style="padding-top:20px">
+      <div class="container stage-wrap">
+        <div class="sec-head reveal">
+          <span class="kicker"><i class="fa-solid fa-tower-broadcast"></i>ONLINE PRESENTATION</span>
+          <h2>온라인 발표 · 10분 시연</h2>
+          <p>기술 발표와 실제 운영 서비스 시연(일반 회원 · 테스트 관리자 · 관리자)을 담았습니다. 썸네일을 누르면 이 자리에서 바로 재생되고, 아래 장면 목록으로 원하는 구간에 이동합니다.</p>
+        </div>
+        <div class="stage reveal"><div class="media" id="featured"></div></div>
+        <div class="playlist reveal" id="chapters" aria-label="챕터 이동"></div>
+
+        <div class="hl">
+          <div class="media reveal" id="highlight"></div>
+          <div class="hl-text reveal d1">
+            <span class="kicker"><i class="fa-solid fa-bolt"></i>3-MIN HIGHLIGHT</span>
+            <h3>바쁜 면접관을 위한 3분 요약</h3>
+            <p>10분 영상에서 핵심 장면만 골라 이었습니다.</p>
+            <ol class="scenes" id="scenes"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= JOURNEY (light) ================= -->
+    <section class="block light" id="journey">
+      <div class="container">
+        <div class="sec-head center reveal">
+          <span class="kicker"><i class="fa-solid fa-route"></i>THE JOURNEY</span>
+          <h2>하나의 Pick 여정, 4단계</h2>
+          <p>스크랩에서 시작해 면접까지 — 모든 행동이 Pick Score에 반영됩니다.</p>
+        </div>
+        <div class="rail-track">
+          <div class="steps-grid">
+            <div class="jstep reveal"><span class="pin"><i class="fa-solid fa-crosshairs"></i></span><span class="no">STEP 01</span><h3>Match</h3><p>실데이터 공고 카드 · 적합도% · 소스 배지 · 스크랩 &amp; 목표 공고 설정</p></div>
+            <div class="jstep reveal d1"><span class="pin"><i class="fa-solid fa-chart-column"></i></span><span class="no">STEP 02</span><h3>Gap</h3><p>Pick한 공고들의 요구 역량 집계 → 부족 역량 TOP · 주차별 보완 플랜</p></div>
+            <div class="jstep reveal d2"><span class="pin"><i class="fa-solid fa-pen-nib"></i></span><span class="no">STEP 03</span><h3>Rewrite</h3><p>문항별 원문 vs AI 제안 diff · 키워드 하이라이트 · 수락 시 점수 반영</p></div>
+            <div class="jstep reveal d2"><span class="pin"><i class="fa-solid fa-comments"></i></span><span class="no">STEP 04</span><h3>Rehearse</h3><p>면접관 페르소나 3종 · 압박/꼬리 질문 · 답변 즉시 채점</p></div>
+          </div>
+        </div>
+        <div class="formula-bar reveal">
+          <h3><i class="fa-solid fa-gauge-high" style="color:var(--mint-d)"></i>Pick Score 산식 <span class="mono">합격선 80점 · 신규 사용자는 0점에서 시작</span></h3>
+          <div class="fbar"><span class="s1" style="--w:50%"></span><span class="s2" style="--w:30%"></span><span class="s3" style="--w:20%"></span></div>
+          <div class="fleg">
+            <span><i style="background:var(--violet)"></i>서류 적합도 <b>50%</b> — 리라이팅 수락 문항 비율</span>
+            <span><i style="background:var(--mint)"></i>역량 커버리지 <b>30%</b> — 보유 선언 역량 비율</span>
+            <span><i style="background:var(--coral)"></i>면접 준비도 <b>20%</b> — 모의면접 평균</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="block" id="features">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker"><i class="fa-solid fa-cubes"></i>CORE FEATURES</span>
+          <h2>핵심 기능</h2>
+          <p>모두 실제 구현된 동작입니다. '영상에서 보기'를 누르면 위 10분 영상이 해당 장면으로 이동합니다.</p>
+        </div>
+        <div class="feats" id="featGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= DECISION LOG ================= -->
+    <section class="block" id="log" style="padding-top:20px">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker"><i class="fa-solid fa-bug-slash"></i>DECISION LOG</span>
+          <h2>실제로 부딪힌 문제와 해결</h2>
+          <p>문제 → 원인 → 해결 → 검증 순서로 정리한 개발 로그입니다.</p>
+        </div>
+        <div class="logs">
+          <article class="log reveal">
+            <div class="head"><span>CASE #01 · DATA</span><span class="lv">API SPEC</span></div>
+            <div class="body"><h3>문서와 다른 실제 API 응답</h3>
+              <dl><dt>문제</dt><dd>문서 기준으로 짠 파서가 실제 호출에서 전부 실패</dd>
+                <dt>원인</dt><dd>나라일터는 XML이 아닌 JSON, 서울 GetJobInfo는 ERROR-500, 경기도 서비스명 불일치</dd>
+                <dt>해결</dt><dd class="ok">실제 응답을 프로브해 서비스명 재발견(recMntList·GGJOBABARECRUSTM), 필드 재매핑</dd>
+                <dt>검증</dt><dd>실키로 3개 소스 93건 수집 확인</dd></dl>
+              <span class="resolved"><i class="fa-solid fa-check"></i>RESOLVED</span></div>
+          </article>
+          <article class="log reveal d1">
+            <div class="head"><span>CASE #02 · PARSING</span><span class="lv">FALSE+</span></div>
+            <div class="body"><h3>비개발 공고 오탐</h3>
+              <dl><dt>문제</dt><dd>'홀서버'·'금형개발'·'시스템창호'가 개발직으로 수집, 363건 중 대부분 무관</dd>
+                <dt>원인</dt><dd>'서버'/'개발' 단어 단독 매칭, 'C'가 React의 'c'에 부분 일치</dd>
+                <dt>해결</dt><dd class="ok">복합 긍정 패턴 + 비IT 차단 목록 + 단어 경계 토큰 매칭, 한글 별칭(자바·스프링)</dd>
+                <dt>검증</dt><dd>363 → 30건 정제 후 수동 검수</dd></dl>
+              <span class="resolved"><i class="fa-solid fa-check"></i>RESOLVED</span></div>
+          </article>
+          <article class="log reveal d2">
+            <div class="head"><span>CASE #03 · AUTH/OPS</span><span class="lv">ENV</span></div>
+            <div class="body"><h3>관리자 인증과 배포 타이밍</h3>
+              <dl><dt>문제</dt><dd>환경 변수를 넣었는데 관리자 로그인이 503, 운영에서 접근 불가</dd>
+                <dt>원인</dt><dd>변수는 컨테이너 시작 시 주입 — 저장 후 재배포 전 인스턴스가 구성을 못 읽음</dd>
+                <dt>해결</dt><dd class="ok">access_key → 이메일+비밀번호 인증으로 교체(5회 실패 15분 잠금 유지), 상태별 에러 구분</dd>
+                <dt>검증</dt><dd>로컬 401/토큰 발급 확인, 운영 재배포 절차 문서화</dd></dl>
+              <span class="resolved"><i class="fa-solid fa-check"></i>RESOLVED</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LINKS ================= -->
+    <section class="block" id="links" style="padding-top:20px">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker"><i class="fa-solid fa-link"></i>TRY IT</span>
+          <h2>직접 확인해 보세요</h2>
+          <p>Render 무료 인스턴스는 첫 접속 시 깨어나는 데 최대 1분이 걸릴 수 있습니다.</p>
+        </div>
+        <div class="links" id="linkGrid"></div>
+        <div class="try reveal">
+          <b><i class="fa-solid fa-key"></i> 체험 방법</b>
+          <span>가입 없이 <code>/login → 샘플 데이터로 바로 체험</code></span>
+          <span>소셜 로그인 <code>Google · Naver · Kakao</code> 실제 OAuth</span>
+          <span>테스트 관리자(읽기 전용 콘솔) <code>/login 하단</code></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="container row">
+      <a href="#home" class="logo" style="font-size:20px"><span class="logo-mark" style="width:32px;height:32px"><i class="fa-solid fa-user-tie"></i></span>job<span class="pick">pick</span></a>
+      <span>팀 구성: 박미금(조장) · 이오리 · 김모란 · 홍기흥</span>
+      <span>© 2026 jobpick · 공고 데이터는 각 공공 API 제공기관의 정책을 따릅니다.</span>
+    </div>
+  </footer>
+  <button id="toTop" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <noscript><p style="padding:16px;text-align:center">영상 재생에는 JavaScript가 필요합니다. <a href="assets/video/jobpick_full_10min.mp4" style="color:#19d3a2">10분 영상 바로 보기</a></p></noscript>
+
+  <script>
+    /* =====================================================================
+       콘텐츠 설정 — 영상 2개(10분 본편 · 3분 하이라이트)와 장면·기능·링크는
+       이 영역만 수정하면 됩니다.
+       영상 경로는 저장소 상대 경로(assets/…) 또는 외부 URL(https://…mp4) 모두 가능합니다.
+       썸네일(poster) 이미지가 없으면 그라데이션 배너가 자동으로 대체 표시됩니다.
+       ===================================================================== */
+    const VIDEOS = {
+      full: { title: "jobpick 10분 발표 · 시연", src: "assets/video/jobpick_full_10min.mp4", poster: "assets/img/thumb-full.jpg", pills: ["10:00", "발표 + 운영 사이트 시연"] },
+      highlight: { title: "jobpick 3분 하이라이트", src: "assets/video/jobpick_highlight_3min.mp4", poster: "assets/img/thumb-highlight.jpg", pills: ["3:00"] },
+    };
+    /* 영상 챕터 — 실제 영상 타임라인에 맞게 초(t)와 라벨을 수정하세요 */
+    const CHAPTERS = [
+      { t: 0, label: "프로젝트 소개 · 발표" }, { t: 150, label: "아키텍처 · 데이터 파이프라인" },
+      { t: 220, label: "시연 — 공고 매칭·스크랩" }, { t: 300, label: "갭 분석 · 보완 플랜" },
+      { t: 360, label: "자소서 리라이팅" }, { t: 420, label: "모의면접 · 채점" },
+      { t: 480, label: "관리자 · 공고 수집" }, { t: 540, label: "권한 3종 · 보안" }, { t: 575, label: "회고 · 마무리" },
+    ];
+    const SCENES = [
+      ["프로젝트 한눈에", "0:00"], ["실데이터 수집 파이프라인", "0:20"], ["매칭 → 갭 → 리라이팅", "0:50"],
+      ["모의면접 실시간 채점", "1:40"], ["권한 3종 · 관리자 콘솔", "2:10"], ["마무리", "2:45"],
+    ];
+    const FEATURES = [
+      { icon: "fa-solid fa-satellite-dish", badge: "RPA", title: "공공 API 공고 수집", t: 480, tags: ["나라일터", "서울 일자리", "경기 잡아바"],
+        desc: "공식 오픈 API만 사용해 서울·경기·인천 개발직 공고를 수집합니다. 소스별 실패를 격리하고 external_id로 중복 없이 upsert합니다." },
+      { icon: "fa-solid fa-crosshairs", badge: "Match", title: "적합도 매칭 카드", t: 220, tags: ["적합도%", "레이더 차트", "소스 배지"],
+        desc: "수집 소스 배지, 적합도%, 마감일이 표시된 카드를 스크랩하고 목표 공고로 설정하면 갭 분석의 기준이 됩니다." },
+      { icon: "fa-solid fa-chart-column", badge: "Gap", title: "역량 갭 로드맵", t: 300, tags: ["요구역량 집계", "주차별 플랜"],
+        desc: "Pick한 공고들이 공통으로 요구하는 역량을 빈도순으로 집계하고, 부족 역량별 주차별 보완 계획을 제시합니다." },
+      { icon: "fa-solid fa-pen-nib", badge: "Rewrite", title: "자소서 리라이팅", t: 360, tags: ["원문 vs 제안", "키워드 반영률"],
+        desc: "목표 공고 키워드가 반영된 문항별 AI 제안을 원문과 나란히 비교하고, 수락하면 서류 적합도가 올라갑니다." },
+      { icon: "fa-solid fa-comments", badge: "Rehearse", title: "페르소나 모의면접", t: 420, tags: ["3종 면접관", "꼬리 질문", "즉시 채점"],
+        desc: "인사 담당·현업 팀장·압박 면접관 중 골라 채팅으로 답변하면 점수와 피드백이 즉시 나오고, 저점이면 꼬리 질문이 이어집니다." },
+      { icon: "fa-solid fa-shield-halved", badge: "Auth", title: "권한 3종 분리", t: 540, tags: ["USER", "TEST_ADMIN", "ADMIN"],
+        desc: "일반 회원·읽기 전용 테스트 관리자·정식 관리자를 분리하고, 관리자 로그인은 환경 변수 계정 + 5회 실패 잠금입니다." },
+    ];
+    const LINKS = [
+      { icon: "fa-solid fa-rocket", title: "라이브 서비스", sub: "jobpick.onrender.com", href: "https://jobpick.onrender.com" },
+      { icon: "fa-solid fa-flask", title: "Demo (Netlify)", sub: "jobpick.netlify.app", href: "https://jobpick.netlify.app" },
+      { icon: "fa-solid fa-code", title: "API 문서 (Swagger)", sub: "jobpick-api.onrender.com/docs", href: "https://jobpick-api.onrender.com/docs" },
+      { icon: "fa-brands fa-github", title: "GitHub 저장소", sub: "github.com/fsclass-n/jobpick", href: "https://github.com/fsclass-n/jobpick" },
+      { icon: "fa-solid fa-file-lines", title: "요구사항 명세서", sub: "docs/산출물/요구사항_명세서.md", href: "https://github.com/fsclass-n/jobpick/blob/main/docs/%EC%82%B0%EC%B6%9C%EB%AC%BC/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD_%EB%AA%85%EC%84%B8%EC%84%9C.md" },
+      { icon: "fa-solid fa-folder-open", title: "산출물 · 진행일지", sub: "docs/", href: "https://github.com/fsclass-n/jobpick/tree/main/docs" },
+    ];
+    const NAV = [
+      { href: "#why", label: "문제", icon: "fa-solid fa-circle-question" },
+      { href: "#video", label: "발표 영상", icon: "fa-solid fa-circle-play" },
+      { href: "#journey", label: "Pick 여정", icon: "fa-solid fa-route" },
+      { href: "#features", label: "핵심 기능", icon: "fa-solid fa-cubes" },
+      { href: "#log", label: "결정 로그", icon: "fa-solid fa-bug-slash" },
+      { href: "#links", label: "링크", icon: "fa-solid fa-link" },
+    ];
+
+    /* ---------- 인라인 플레이어: 썸네일 자리에서 바로 재생 ---------- */
+    const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+    let active = null;
+    function createPlayer(el, item) {
+      el.innerHTML = `
+        <button class="thumb" type="button" aria-label="${item.title} 재생">
+          <span class="thumb-title">${item.title}</span>
+          <img src="${item.poster}" alt="" loading="lazy" decoding="async" onerror="this.remove()" />
+          <span class="play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+          <span class="label">${item.pills.map((p, i) => `<span class="pill ${i === 0 ? "t" : ""}">${p}</span>`).join("")}</span>
+        </button>
+        <span class="spinner" aria-hidden="true"></span>
+        <button class="close" type="button" aria-label="영상 닫기"><i class="fa-solid fa-xmark"></i></button>
+        <div class="endcap"><div><p><b>재생이 끝났습니다</b></p><div class="row">
+          <button class="btn btn-mint" type="button" data-act="replay"><i class="fa-solid fa-rotate-right"></i>다시 재생</button>
+          <button class="btn btn-ghost" type="button" data-act="back">썸네일로</button></div></div></div>
+        <div class="err"><div><p><b>영상을 불러오지 못했습니다</b><br /><small style="color:var(--muted)">${item.src}</small></p><div class="row"><a class="btn btn-ghost" href="${item.src}" target="_blank" rel="noopener">파일 직접 열기</a></div></div></div>`;
+      let video = null;
+      const player = {
+        play(at = 0) {
+          if (active && active !== player) active.reset();
+          active = player;
+          el.classList.remove("ended", "failed");
+          if (!video) {
+            const v = (video = document.createElement("video"));
+            Object.assign(v, { controls: true, playsInline: true, preload: "auto", src: item.src });
+            v.setAttribute("playsinline", ""); v.setAttribute("aria-label", item.title);
+            el.appendChild(v); el.classList.add("loading");
+            v.addEventListener("loadedmetadata", () => { v.currentTime = at; v.play().catch(() => {}); }, { once: true });
+            v.addEventListener("playing", () => el.classList.remove("loading"));
+            v.addEventListener("waiting", () => el.classList.add("loading"));
+            v.addEventListener("timeupdate", () => { if (video === v && player.onTime) player.onTime(v.currentTime); });
+            v.addEventListener("ended", () => el.classList.add("ended"));
+            v.addEventListener("error", () => { el.classList.remove("loading"); el.classList.add("failed"); });
+          } else { video.currentTime = at; video.play().catch(() => {}); }
+          requestAnimationFrame(() => el.classList.add("playing"));
+        },
+        seek(t) { if (!video) return player.play(t); el.classList.remove("ended"); video.currentTime = t; video.play().catch(() => {}); },
+        reset() { if (video) { video.pause(); video.remove(); video = null; } el.classList.remove("playing", "ended", "failed", "loading"); if (active === player) active = null; },
+      };
+      el.querySelector(".thumb").addEventListener("click", () => player.play());
+      el.querySelector(".close").addEventListener("click", () => player.reset());
+      el.addEventListener("click", (e) => { const a = e.target.closest("[data-act]")?.dataset.act; if (a === "replay") player.play(0); if (a === "back") player.reset(); });
+      return player;
+    }
+
+    const featured = createPlayer(document.getElementById("featured"), VIDEOS.full);
+    createPlayer(document.getElementById("highlight"), VIDEOS.highlight);
+    const chap = document.getElementById("chapters");
+    chap.innerHTML = CHAPTERS.map((c) => `<button type="button" data-t="${c.t}"><span class="t">${fmt(c.t)}</span><span class="dots"></span><span class="n">${c.label}</span></button>`).join("");
+    const goTo = (t) => { featured.seek(t); document.getElementById("featured").scrollIntoView({ behavior: "smooth", block: "center" }); };
+    chap.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) goTo(+b.dataset.t); });
+    featured.onTime = (t) => { let idx = 0; CHAPTERS.forEach((c, i) => { if (t >= c.t) idx = i; }); chap.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === idx)); };
+
+    document.getElementById("scenes").innerHTML = SCENES.map(([n, t]) => `<li>${n}<span>${t}</span></li>`).join("");
+    document.getElementById("featGrid").innerHTML = FEATURES.map((f, i) => `
+      <article class="feat reveal ${["", "d1", "d2"][i % 3]}">
+        <div class="top"><span class="ic"><i class="${f.icon}"></i></span><span class="badge">${f.badge}</span></div>
+        <h3>${f.title}</h3><p>${f.desc}</p>
+        <div class="tags">${f.tags.map((t) => `<span>${t}</span>`).join("")}</div>
+        <button class="seek" type="button" data-t="${f.t}">영상에서 보기 <span class="mono">${fmt(f.t)}</span> <i class="fa-solid fa-arrow-right"></i></button>
+      </article>`).join("");
+    document.getElementById("featGrid").addEventListener("click", (e) => { const b = e.target.closest(".seek"); if (b) goTo(+b.dataset.t); });
+    document.getElementById("linkGrid").innerHTML = LINKS.map((l, i) => `<a class="lnk reveal ${["", "d1", "d2"][i % 3]}" href="${l.href}" target="_blank" rel="noopener">
+      <span class="ic"><i class="${l.icon}"></i></span><span><b>${l.title}</b><small>${l.sub}</small></span></a>`).join("");
+
+    /* ---------- 내비게이션 · 모바일 메뉴 ---------- */
+    document.querySelector(".nav-links").innerHTML = NAV.map((n) => `<a href="${n.href}" data-sec="${n.href.slice(1)}">${n.label}</a>`).join("");
+    document.getElementById("drawer").innerHTML = NAV.map((n) => `<a href="${n.href}" data-sec="${n.href.slice(1)}"><i class="${n.icon}"></i>${n.label}</a>`).join("") +
+      `<a class="btn btn-mint" href="#video" style="margin-top:auto;justify-content:center"><i class="fa-solid fa-circle-play"></i>온라인 발표 보기</a>`;
+    const burger = document.getElementById("burger");
+    const setMenu = (open) => { document.body.classList.toggle("menu-open", open); burger.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기"); };
+    burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+    document.getElementById("drawerBg").addEventListener("click", () => setMenu(false));
+    document.getElementById("drawer").addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
+    addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+
+    const header = document.querySelector("header.site"), progress = document.getElementById("progress"), toTop = document.getElementById("toTop");
+    const onScroll = () => { const y = scrollY, h = document.documentElement.scrollHeight - innerHeight; header.classList.toggle("scrolled", y > 8); progress.style.width = `${h > 0 ? (y / h) * 100 : 0}%`; toTop.classList.toggle("show", y > 600); };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+    const secObs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) document.querySelectorAll("[data-sec]").forEach((a) => a.classList.toggle("active", a.dataset.sec === en.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+    NAV.forEach((n) => { const s = document.querySelector(n.href); s && secObs.observe(s); });
+    const revealObs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); revealObs.unobserve(en.target); } }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
+
+    /* ---------- 히어로 콘솔: Pick Score 애니메이션 ---------- */
+    const arc = document.getElementById("dialArc"), num = document.getElementById("dialNum"), gap = document.getElementById("dialGap");
+    const SCORE = 56, CIRC = 2 * Math.PI * 50;
+    arc.style.setProperty("--off", CIRC * (1 - SCORE / 100));
+    document.querySelectorAll(".metric .fill, .fbar span").forEach((el) => el.style.width = getComputedStyle(el).getPropertyValue("--w") || el.style.getPropertyValue("--w"));
+    const animateScore = () => {
+      arc.style.strokeDashoffset = CIRC * (1 - SCORE / 100);
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / 1600), e = 1 - Math.pow(1 - p, 3);
+        num.textContent = Math.round(SCORE * e);
+        if (p < 1) requestAnimationFrame(tick); else gap.textContent = `${80 - SCORE}점 남음 · 다음 행동: 부족 역량 보완`;
+      };
+      requestAnimationFrame(tick);
+    };
+    const heroObs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { animateScore(); heroObs.disconnect(); } }), { threshold: 0.4 });
+    heroObs.observe(document.querySelector(".console"));
+  </script>
+</body>
+</html>
