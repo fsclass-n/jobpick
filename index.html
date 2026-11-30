@@ -1,715 +1,889 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>jobpick · 팀 포트폴리오 | AI × RPA 맞춤형 커리어 컨설팅</title>
-  <meta name="description" content="RPA가 채용 공고를 수집하면 생성형 AI가 자소서와 대조해 합격 가능성을 분석하고 수정 가이드를 써 주는 맞춤형 커리어 컨설팅 플랫폼 jobpick 포트폴리오." />
-  <meta name="author" content="jobpick 팀 (박미금 · 이오리 · 김모란 · 홍기흥)" />
-  <meta name="theme-color" content="#0b0c26" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="jobpick · AI × RPA 커리어 컨설팅" />
-  <meta property="og:description" content="공고를 고르는 서비스가 아니라, 합격까지의 거리를 줄여 주는 커리어 코치" />
-  <meta property="og:url" content="https://fsclass-n.github.io/jobpick/" />
-  <link rel="icon" href="frontend/public/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-  <style>
-    :root {
-      --bg: #0b0c26; --bg2: #0f1033; --panel: #171943; --panel2: #1d2050;
-      --ink: #f2f3ff; --ink2: #a7abc9; --muted: #71769c; --line: rgba(255, 255, 255, 0.1);
-      --mint: #19d3a2; --mint-d: #0b8a68; --coral: #ff5a3c; --violet: #6c6cf5; --sky: #8fa1ff; --gold: #f4b740;
-      --paper: #f5f5fa; --paper-ink: #0f1033; --paper-sub: #6b6f8a; --paper-line: #e6e7f0;
-      --shadow: 0 30px 70px rgba(0, 0, 0, 0.5); --glow-m: 0 0 40px rgba(25, 211, 162, 0.25); --glow-c: 0 0 40px rgba(255, 90, 60, 0.22);
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --display: "Space Grotesk", "Pretendard Variable", sans-serif;
-      --body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      --mono: "IBM Plex Mono", Consolas, monospace;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
-    body {
-      font-family: var(--body); color: var(--ink); line-height: 1.65; word-break: keep-all; overflow-x: hidden; -webkit-font-smoothing: antialiased;
-      background: var(--bg);
-      background-image:
-        radial-gradient(900px 500px at 85% -5%, rgba(108, 108, 245, 0.16), transparent 60%),
-        radial-gradient(700px 500px at -10% 30%, rgba(25, 211, 162, 0.09), transparent 60%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: auto, auto, 44px 44px, 44px 44px;
-    }
-    a { color: inherit; text-decoration: none; }
-    img, video { display: block; max-width: 100%; }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-    :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 8px; }
-    h1, h2, h3, h4, .display { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.18; }
-    .container { width: min(1200px, 100% - 40px); margin-inline: auto; }
-    .mono { font-family: var(--mono); }
-    .mint { color: var(--mint); } .coral { color: var(--coral); }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>jobpick · 공고를 넘기고, 합격을 고르다</title>
+<meta name="description" content="공식 오픈 API로 채용 공고를 모으고, 공고를 넘기며 고르면 부족한 역량과 보완 순서를 알려 주는 생성형 AI & RPA 기반 맞춤형 커리어 컨설팅 플랫폼 jobpick." />
+<meta name="author" content="jobpick 팀 (박미금 · 김모란 · 홍기흥 · 이오리)" />
+<meta name="theme-color" content="#0F1033" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="jobpick · 공고를 넘기고, 합격을 고르다" />
+<meta property="og:description" content="수집은 자동화하고, 분석은 다음 행동으로 이어지게. Match → Gap → Rewrite → Rehearse 여정과 10분 발표·시연 영상." />
+<meta property="og:image" content="https://fsclass-n.github.io/jobpick/assets/img/thumb-full.jpg" />
+<meta property="og:url" content="https://fsclass-n.github.io/jobpick/" />
+<link rel="icon" href="frontend/public/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+:root{--navy:#0F1033;--suit:#25274E;--coral:#FF5A3C;--mint:#19D3A2;--bg:#F5F5FA;--line:#E2E3EF;--sub:#666A8A;--ink:#0F1033;--r:28px;
+  --sans:'Pretendard Variable',Pretendard,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;--num:'Space Grotesk',var(--sans);--mono:'IBM Plex Mono',Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sec{padding:112px 0;position:relative}
+.dark{background:var(--navy);color:#fff}
+.kicker{font-family:var(--num);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);font-weight:700}
+h2{font-size:clamp(28px,4.4vw,46px);line-height:1.2;letter-spacing:-.02em;font-weight:800;margin:10px 0 14px}
+.lead{color:var(--sub);max-width:640px;font-size:17px}
+.dark .lead{color:#b9bbd6}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-mint{background:var(--mint);color:var(--navy);box-shadow:0 12px 30px -12px rgba(25,211,162,.8)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-line{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-lg{height:60px;padding:0 34px;font-size:18px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
 
-    /* ---------- header ---------- */
-    #progress { position: fixed; top: 0; left: 0; z-index: 80; height: 3px; width: 0;
-      background: linear-gradient(90deg, var(--mint), var(--violet), var(--coral)); }
-    header.site { position: sticky; top: 0; z-index: 60; transition: background 0.3s, box-shadow 0.3s; }
-    header.site.scrolled { background: rgba(11, 12, 38, 0.82); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
-    .nav { display: flex; align-items: center; gap: 14px; height: 66px; }
-    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 23px; }
-    .logo-mark { width: 36px; height: 36px; border-radius: 11px; background: var(--bg2); border: 1px solid var(--line); display: grid; place-items: center; color: var(--coral); box-shadow: var(--glow-c); }
-    .logo .pick { color: var(--mint); }
-    .nav-links { margin-left: auto; display: flex; gap: 2px; }
-    .nav-links a { position: relative; padding: 8px 13px; font-weight: 600; font-size: 14.5px; color: var(--ink2); border-radius: 10px; transition: color 0.2s; }
-    .nav-links a::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--mint);
-      transform: scaleX(0); transition: transform 0.3s var(--ease); }
-    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
-    .nav-links a.active::after, .nav-links a:hover::after { transform: scaleX(1); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 22px; border-radius: 14px; font-weight: 700; font-size: 15px;
-      transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.2s; white-space: nowrap; }
-    .btn:active { transform: scale(0.97); }
-    .btn-mint { background: var(--mint); color: #04140e; box-shadow: var(--glow-m); }
-    .btn-mint:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(25, 211, 162, 0.4); }
-    .btn-coral { background: var(--coral); color: #fff; box-shadow: var(--glow-c); }
-    .btn-coral:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(255, 90, 60, 0.4); }
-    .btn-ghost { border: 1px solid var(--line); color: var(--ink); background: rgba(255, 255, 255, 0.04); }
-    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
-    .btn-dark { background: var(--bg2); color: #fff; border: 1px solid var(--line); }
-    .nav-cta { margin-left: 8px; padding: 10px 18px; font-size: 14px; }
-    .burger { display: none; margin-left: auto; width: 46px; height: 46px; border-radius: 14px; position: relative; background: var(--panel); border: 1px solid var(--line); }
-    .burger span { position: absolute; left: 12px; width: 20px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 0.3s var(--ease), opacity 0.2s, top 0.3s var(--ease); }
-    .burger span:nth-child(1) { top: 15px; } .burger span:nth-child(2) { top: 21px; } .burger span:nth-child(3) { top: 27px; }
-    .burger.open span:nth-child(1) { top: 21px; transform: rotate(45deg); }
-    .burger.open span:nth-child(2) { opacity: 0; transform: translateX(10px); }
-    .burger.open span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
-    .drawer-bg { position: fixed; inset: 0; z-index: 64; background: rgba(4, 5, 20, 0.6); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
-    .drawer { position: fixed; top: 0; right: 0; z-index: 65; width: min(84%, 340px); height: 100dvh; background: var(--bg2); border-left: 1px solid var(--line);
-      transform: translateX(100%); transition: transform 0.35s var(--ease); padding: 90px 18px 24px; display: flex; flex-direction: column; gap: 6px; }
-    .drawer a { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; font-weight: 700; }
-    .drawer a i { width: 22px; color: var(--mint); }
-    .drawer a:hover, .drawer a.active { background: rgba(255, 255, 255, 0.05); }
-    body.menu-open .drawer { transform: none; } body.menu-open .drawer-bg { opacity: 1; pointer-events: auto; } body.menu-open { overflow: hidden; }
+/* ===== header + 합격 거리 게이지 ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;background:rgba(15,16,51,.88);backdrop-filter:blur(14px);color:#fff}
+.hbar{max-width:1240px;margin:0 auto;height:100%;padding:0 24px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo img{width:34px;height:34px;border-radius:9px}
+.logo b{color:var(--coral)}
+nav.menu{display:flex;gap:4px;margin-left:12px}
+nav.menu a{padding:8px 14px;border-radius:999px;font-size:14.5px;font-weight:600;color:#c9cbe6;transition:.2s}
+nav.menu a:hover{background:rgba(255,255,255,.1);color:#fff}
+.hspace{flex:1}
+.hud-score{font-family:var(--num);font-weight:700;display:flex;align-items:baseline;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;color:#c9cbe6;white-space:nowrap}
+.hud-score b{font-size:20px;color:#fff;min-width:2ch;text-align:right}
+.hud-score.pass b{color:var(--mint)}
+.hbar .btn{height:42px;padding:0 20px;font-size:14.5px}
+.hud{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.12)}
+.hud i{display:block;height:100%;width:0;background:var(--coral);transition:background .3s}
+.hud.pass i{background:var(--mint)}
+.hud em{position:absolute;left:80%;top:-7px;bottom:0;width:2px;background:#fff;opacity:.85}
+.hud em::after{content:"합격선 80";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font:700 11px var(--num);color:#fff;background:var(--suit);padding:2px 8px;border-radius:6px;white-space:nowrap}
+.burger{display:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);position:relative}
+.burger span{position:absolute;left:12px;width:20px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.burger.open span:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:99;pointer-events:none;overflow:hidden;visibility:hidden;transition:visibility 0s .35s}
+.drawer.open{visibility:visible;transition-delay:0s}
+.drawer .scrim{position:absolute;inset:0;background:rgba(15,16,51,.5);opacity:0;transition:opacity .3s}
+.drawer aside{position:absolute;top:76px;right:12px;bottom:12px;width:min(86%,340px);background:#fff;color:var(--navy);border-radius:28px;padding:22px;transform:translateX(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:4px;overflow:auto}
+.drawer.open{pointer-events:auto}.drawer.open .scrim{opacity:1}.drawer.open aside{transform:none}
+.drawer a.dl{padding:14px 12px;border-radius:14px;font-weight:700;font-size:18px;display:flex;justify-content:space-between}
+.drawer a.dl:hover{background:var(--bg)}
+.drawer .btn{justify-content:center;margin-top:12px}
 
-    /* ---------- hero ---------- */
-    .hero { padding: 72px 0 84px; position: relative; }
-    .hero-grid { display: grid; grid-template-columns: 1fr 460px; gap: 56px; align-items: center; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(25, 211, 162, 0.35);
-      background: rgba(25, 211, 162, 0.08); font-weight: 700; font-size: 13px; color: var(--mint); }
-    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); animation: blink 1.6s infinite; }
-    @keyframes blink { 50% { opacity: 0.3; } }
-    .hero h1 { font-size: clamp(54px, 7.6vw, 96px); font-weight: 700; margin: 22px 0 6px; }
-    .hero h1 .pick { background: linear-gradient(92deg, var(--mint), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero .tag { font-family: var(--display); font-size: clamp(19px, 2.3vw, 25px); color: var(--ink); font-weight: 500; }
-    .hero .tag mark { background: linear-gradient(transparent 62%, rgba(255, 90, 60, 0.4) 62%); color: inherit; padding: 0 3px; }
-    .lead { margin-top: 16px; max-width: 560px; color: var(--ink2); font-size: 16.5px; }
-    .sources { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .sources span { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
-      border: 1px solid var(--line); background: var(--panel); color: var(--ink2); }
-    .sources span i { font-size: 11px; }
-    .ctas { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
-    .team { margin-top: 26px; display: flex; align-items: center; gap: 12px; color: var(--ink2); font-size: 14px; }
-    .team .avs { display: flex; }
-    .team .avs span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800;
-      border: 2px solid var(--bg); margin-left: -8px; }
-    .team .avs span:first-child { margin-left: 0; }
-    .team .avs span:nth-child(1) { background: var(--mint); color: #04140e; }
-    .team .avs span:nth-child(2) { background: var(--violet); color: #fff; }
-    .team .avs span:nth-child(3) { background: var(--coral); color: #fff; }
-    .team .avs span:nth-child(4) { background: var(--gold); color: #241a04; }
+/* ===== 채용 단계 레일 / 칩 ===== */
+.rail{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:14px}
+.rail a{display:flex;align-items:center;gap:10px;color:#9fa1c0;font:700 12px var(--num)}
+.rail a i{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #b9bbd6;transition:.25s;flex:none}
+.rail a span{opacity:0;transform:translateX(-6px);transition:.25s;white-space:nowrap;background:var(--navy);color:#fff;padding:3px 10px;border-radius:8px}
+.rail a:hover span,.rail a.on span{opacity:1;transform:none}
+.rail a.on i{background:var(--coral);box-shadow:0 0 0 2px var(--coral),0 0 0 7px rgba(255,90,60,.2);transform:scale(1.15)}
+.rail a.done i{background:var(--mint);box-shadow:0 0 0 2px var(--mint)}
+.chips{display:none;position:sticky;top:68px;z-index:80;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{display:inline-block;margin:10px 4px 10px 0;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;background:#fff;color:var(--sub);box-shadow:inset 0 0 0 1px var(--line)}
+.chips a:first-child{margin-left:16px}
+.chips a.on{background:var(--coral);color:#fff;box-shadow:none}
 
-    /* hero console — Pick Score 대시보드 */
-    .console { position: relative; border-radius: 22px; background: linear-gradient(165deg, var(--panel2), var(--panel)); border: 1px solid var(--line);
-      box-shadow: var(--shadow); padding: 22px 24px 26px; }
-    .console::before { content: ""; position: absolute; inset: -1px; border-radius: 23px; padding: 1px; pointer-events: none;
-      background: linear-gradient(140deg, rgba(25, 211, 162, 0.5), transparent 30%, transparent 70%, rgba(255, 90, 60, 0.45));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-    .console .bar { display: flex; align-items: center; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-    .console .bar i { width: 11px; height: 11px; border-radius: 50%; }
-    .console .bar i:nth-child(1) { background: var(--coral); } .console .bar i:nth-child(2) { background: var(--gold); } .console .bar i:nth-child(3) { background: var(--mint); }
-    .console .bar b { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .score { display: flex; align-items: center; gap: 18px; padding: 20px 0 14px; }
-    .dial { position: relative; width: 118px; height: 118px; flex: none; }
-    .dial svg { transform: rotate(-90deg); }
-    .dial .arc-bg { stroke: rgba(255, 255, 255, 0.08); }
-    .dial .arc { stroke: url(#gradDial); stroke-linecap: round; stroke-dasharray: 314; stroke-dashoffset: 314; transition: stroke-dashoffset 1.6s var(--ease); }
-    .dial .num { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 34px; font-weight: 700; color: var(--mint); }
-    .dial .num small { display: block; font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.14em; margin-top: 3px; }
-    .score .meta b { display: block; font-family: var(--display); font-size: 19px; }
-    .score .meta p { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
-    .metric { margin-top: 12px; }
-    .metric .row { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
-    .metric .row b { font-weight: 700; } .metric .row span { font-family: var(--mono); color: var(--muted); }
-    .metric .track { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
-    .metric .fill { display: block; height: 100%; width: 0; border-radius: 4px; transition: width 1.4s var(--ease); }
-    .metric.m1 .fill { background: linear-gradient(90deg, var(--violet), var(--sky)); }
-    .metric.m2 .fill { background: linear-gradient(90deg, var(--mint-d), var(--mint)); }
-    .metric.m3 .fill { background: linear-gradient(90deg, #c23f27, var(--coral)); }
-    .console .hint { margin-top: 18px; padding: 11px 14px; border-radius: 12px; background: rgba(25, 211, 162, 0.08); border: 1px dashed rgba(25, 211, 162, 0.3);
-      font-size: 12.5px; color: var(--mint); }
-    @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
-    .chip-float { position: absolute; z-index: 2; padding: 8px 13px; border-radius: 12px; font-size: 12px; font-weight: 800; background: var(--panel2);
-      border: 1px solid var(--line); box-shadow: var(--shadow); animation: floaty 6s ease-in-out infinite; }
-    .chip-float.a { right: -14px; top: 34px; color: var(--mint); }
-    .chip-float.b { left: -18px; bottom: 150px; color: var(--coral); animation-delay: 1.4s; }
+/* ===== hero ===== */
+.hero{min-height:100vh;padding:130px 0 80px;background:radial-gradient(900px 500px at 85% 20%,rgba(255,90,60,.22),transparent 60%),radial-gradient(700px 500px at 5% 90%,rgba(25,211,162,.16),transparent 60%),var(--navy);color:#fff;display:flex;align-items:center;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;width:100%}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:700;font-size:13.5px;color:#d9dbf0}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.hero h1{font-size:clamp(40px,6.6vw,76px);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:22px 0 20px}
+.hero h1 em{font-style:normal;color:var(--mint);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;border-radius:6px;background:var(--coral)}
+.hero p.sub{font-size:clamp(16px,1.6vw,19px);color:#b9bbd6;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 14px}
+.note{font-size:13px;color:#8e90b4}
+.team-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.team-chips span{font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.07);color:#d9dbf0}
+.team-chips b{color:var(--mint);font-weight:700}
+/* 덱 */
+.deckwrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.deck-head{width:min(360px,100%);display:flex;justify-content:space-between;align-items:flex-end;font:700 13px var(--num);color:#b9bbd6}
+.deck-head b{color:var(--coral);letter-spacing:.14em}
+.deck{position:relative;width:min(360px,100%);height:470px;outline-offset:8px}
+.dcard{position:absolute;left:0;right:0;top:0;height:392px;background:#fff;color:var(--navy);border-radius:var(--r);padding:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .38s;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.dcard[data-pos="0"]{z-index:4}
+.dcard[data-pos="1"]{z-index:3;transform:translateY(16px) scale(.95);cursor:default}
+.dcard[data-pos="2"]{z-index:2;transform:translateY(32px) scale(.9);cursor:default}
+.dcard[data-pos="3"]{z-index:1;transform:translateY(40px) scale(.88);opacity:0;pointer-events:none}
+.dcard.drag{transition:none;cursor:grabbing}
+.dcard .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--bg);color:var(--sub)}
+.dcard .logo-sq{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:20px;background:#ffe5df;color:var(--coral)}
+.dcard .top{display:flex;justify-content:space-between;align-items:center}
+.dcard h3{font-size:22px;line-height:1.3;margin:22px 0 4px;letter-spacing:-.02em}
+.dcard .meta{color:var(--sub);font-size:14px}
+.dcard .fit{display:flex;gap:14px;align-items:center;margin:20px 0}
+.ring{width:62px;height:62px;position:relative;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.ring .bg{stroke:#e9eaf4}.ring .fg{stroke:var(--coral);stroke-dasharray:113.1;transition:stroke-dashoffset .6s}
+.ring.ok .fg{stroke:var(--mint)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 17px var(--num)}
+.dcard .fit p{font-size:13.5px;color:var(--sub);line-height:1.5}
+.dcard .fit p b{color:var(--navy)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:8px;background:#e5faf4;color:#0b8a68}
+.stamp{position:absolute;top:22px;font:800 24px var(--num);letter-spacing:.08em;padding:2px 14px;border:4px solid;border-radius:12px;opacity:0;pointer-events:none}
+.stamp.pick{right:22px;color:#0b8a68;border-color:var(--mint);transform:rotate(10deg)}
+.stamp.pass{left:22px;color:var(--coral);border-color:var(--coral);transform:rotate(-10deg)}
+.dctrl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:18px;z-index:5}
+.dctrl button{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;background:#fff;color:var(--coral);box-shadow:0 10px 24px -8px rgba(0,0,0,.5);transition:transform .2s}
+.dctrl button:hover{transform:scale(1.08)}
+.dctrl button.pick{background:var(--mint);color:var(--navy);width:68px;height:68px}
+.dctrl button.undo{width:44px;height:44px;font-size:18px;color:var(--sub)}
+.dctrl button:disabled{opacity:.4;pointer-events:none}
+.ddone{position:absolute;inset:0 0 70px 0;border-radius:var(--r);background:linear-gradient(160deg,var(--suit),#1a1b44);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:12px;z-index:6;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+.ddone.show{display:flex}
+.ddone h3{font-size:26px}
+.ddone p{color:#b9bbd6;font-size:14.5px}
+.dfoot{font-size:12px;color:#8e90b4}
 
-    /* pipeline strip */
-    .pipe { border-block: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); }
-    .pipe .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; padding: 18px 0; }
-    .pipe .node { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink2); }
-    .pipe .node i { color: var(--mint); }
-    .pipe .arr { color: var(--muted); font-size: 12px; }
+/* ===== why ===== */
+.why-grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:44px}
+.tile{background:#fff;border-radius:var(--r);padding:30px;box-shadow:inset 0 0 0 1px var(--line)}
+.tile.big{grid-row:span 2;background:var(--navy);color:#fff;box-shadow:none;display:flex;flex-direction:column;justify-content:space-between;min-height:340px}
+.tile h3{font-size:22px;letter-spacing:-.02em;margin:10px 0 8px}
+.tile p{color:var(--sub);font-size:15.5px}
+.tile.big p{color:#b9bbd6}
+.tile .no{font:800 44px var(--num);color:var(--coral);line-height:1}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.srcs span{font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.1)}
+.answer{margin-top:18px;border-radius:var(--r);padding:26px 30px;background:linear-gradient(90deg,var(--mint),#7be9cb);color:var(--navy);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-weight:800;font-size:19px}
+.answer i{font-style:normal;opacity:.6}
 
-    /* ---------- sections ---------- */
-    section.block { padding: 100px 0; position: relative; }
-    .sec-head { max-width: 780px; margin-bottom: 44px; }
-    .sec-head.center { text-align: center; margin-inline: auto; }
-    .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: 0.16em; color: var(--mint); text-transform: uppercase; }
-    .sec-head h2 { font-size: clamp(30px, 4.2vw, 46px); margin-top: 8px; }
-    .sec-head p { margin-top: 12px; color: var(--ink2); font-size: 16.5px; }
+/* ===== video 면접장 ===== */
+#video{background:var(--navy);color:#fff;background-image:radial-gradient(900px 420px at 20% 0,rgba(37,39,78,.9),transparent 70%)}
+.stagewrap{max-width:1320px;margin:44px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.stagewrap>*,.hlcard>*{min-width:0}
+.vbox{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1)}
+.vbox .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;object-fit:contain}
+.vbox.playing video{opacity:1;pointer-events:auto}
+.vbox .vplay,.vbox .vdur,.vbox .vtitle{z-index:2}
+.vbox.playing .poster,.vbox.playing .vplay,.vbox.playing .vdur,.vbox.playing .vtitle{opacity:0;pointer-events:none}
+.vplay{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 14px rgba(255,90,60,.25),0 20px 40px -10px rgba(0,0,0,.6);transition:transform .25s,opacity .3s}
+.vplay:hover{transform:scale(1.08)}
+.vplay svg{width:38px;height:38px;margin-left:5px}
+.vbox::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.6));pointer-events:none;transition:opacity .35s}
+.vbox.playing::after{opacity:0}
+.vdur{position:absolute;right:16px;top:14px;z-index:2;font:700 14px var(--num);padding:4px 12px;border-radius:999px;background:rgba(15,16,51,.8);transition:opacity .3s}
+.vtitle{position:absolute;left:20px;bottom:16px;z-index:2;font-weight:800;font-size:clamp(15px,2vw,22px);text-shadow:0 2px 12px rgba(0,0,0,.7);transition:opacity .3s}
+.vmsg{position:absolute;inset:0;z-index:5;display:none;place-items:center;text-align:center;padding:24px;background:rgba(15,16,51,.92);font-size:15px}
+.vmsg.show{display:grid}
+.vmsg a{color:var(--mint);text-decoration:underline}
+.vbox.ended .vplay{background:var(--mint);color:var(--navy)}
+.vcap{margin-top:12px;color:#8e90b4;font-size:13.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chap{background:rgba(255,255,255,.05);border-radius:22px;padding:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);max-height:calc((min(100vw,1272px) - 322px)*.5625 + 10px)}
+.chap h3{font-size:15px;margin-bottom:10px;color:#d9dbf0}
+.chap ol{list-style:none;display:flex;flex-direction:column;gap:2px;max-height:calc((min(100vw,1272px) - 322px)*.5625 - 50px);overflow:auto;scrollbar-width:thin}
+.chap button{width:100%;text-align:left;display:flex;gap:10px;padding:8px 10px;border-radius:12px;font-size:13.5px;color:#b9bbd6;transition:.2s}
+.chap button:hover{background:rgba(255,255,255,.08);color:#fff}
+.chap button b{font:700 12.5px var(--num);color:var(--mint);min-width:34px;padding-top:1px}
+.chap button.on{background:var(--coral);color:#fff}
+.chap button.on b{color:#fff}
+.hl{max-width:1320px;margin:26px auto 0;padding:0 24px}
+.hlcard{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;align-items:center;background:rgba(255,255,255,.05);border-radius:26px;padding:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.hlcard .vplay{width:64px;height:64px;box-shadow:0 0 0 8px rgba(255,90,60,.25)}
+.hlcard .vplay svg{width:26px;height:26px}
+.hlcard h3{font-size:22px;margin:6px 0}
+.hlcard p{color:#b9bbd6;font-size:15px}
+.pill{display:inline-block;font:700 12px var(--num);padding:3px 12px;border-radius:999px;background:rgba(25,211,162,.18);color:var(--mint)}
+.vnote{max-width:1320px;margin:18px auto 0;padding:0 24px;color:#8e90b4;font-size:13px}
 
-    /* ---------- problem ---------- */
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .pcard { position: relative; padding: 26px 24px; border-radius: 18px; background: linear-gradient(165deg, var(--panel2), var(--panel));
-      border: 1px solid var(--line); overflow: hidden; transition: transform 0.35s var(--ease), border-color 0.3s; }
-    .pcard:hover { transform: translateY(-6px); border-color: rgba(25, 211, 162, 0.4); }
-    .pcard .glow { position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; filter: blur(46px); opacity: 0.35; }
-    .pcard:nth-child(1) .glow { background: var(--violet); } .pcard:nth-child(2) .glow { background: var(--mint); } .pcard:nth-child(3) .glow { background: var(--coral); }
-    .pcard .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 19px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--mint); }
-    .pcard h3 { font-size: 20px; margin: 14px 0 7px; }
-    .pcard p { color: var(--ink2); font-size: 14.5px; }
-    .bigquote { margin: 60px auto 0; max-width: 880px; text-align: center; font-family: var(--display); font-size: clamp(24px, 3.4vw, 38px); line-height: 1.35; }
-    .bigquote mark { background: linear-gradient(transparent 62%, rgba(25, 211, 162, 0.35) 62%); color: inherit; padding: 0 4px; }
+/* ===== journey ===== */
+.jrail{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;position:relative}
+.jrail::before{content:"";position:absolute;left:5%;right:5%;top:28px;height:3px;background:repeating-linear-gradient(90deg,var(--coral) 0 10px,transparent 10px 18px);opacity:.5}
+.step{position:relative;background:#fff;border-radius:var(--r);padding:22px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
+.step:hover,.step.hot{transform:translateY(-6px);box-shadow:inset 0 0 0 2px var(--coral),0 24px 40px -24px rgba(255,90,60,.5)}
+.step .node{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 16px var(--num);margin-top:-48px;box-shadow:0 0 0 6px var(--bg)}
+.step h3{font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step p{color:var(--sub);font-size:14.5px}
+.step .shot{aspect-ratio:16/10;border-radius:14px;object-fit:cover;object-position:top left;box-shadow:inset 0 0 0 1px var(--line);border:1px solid var(--line)}
+.step .go{margin-top:auto;font-weight:700;font-size:13.5px;color:var(--coral);display:inline-flex;gap:6px}
+.step .go:hover{text-decoration:underline}
+.stub{font-size:11.5px;font-weight:800;padding:2px 10px;border-radius:999px;background:#fff0ec;color:var(--coral);box-shadow:inset 0 0 0 1px #ffc9bd}
+.score{margin-top:40px;background:#fff;border-radius:var(--r);padding:28px 30px;box-shadow:inset 0 0 0 1px var(--line)}
+.score h3{font-size:18px;margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.score h3 small{font-weight:600;color:var(--sub);font-size:14px}
+.sbar{display:flex;height:54px;border-radius:16px;overflow:hidden;gap:3px}
+.sbar div{display:flex;align-items:center;justify-content:center;font:800 15px var(--num);color:#fff;transition:filter .25s,transform .25s;flex-direction:column;line-height:1.2}
+.sbar div small{font:600 11.5px var(--sans);opacity:.9}
+.sbar .s1{flex:50;background:var(--navy)}.sbar .s2{flex:30;background:var(--coral)}.sbar .s3{flex:20;background:var(--mint);color:var(--navy)}
+.sbar.dim div{filter:grayscale(.8) opacity(.4)}
+.sbar.dim div.on{filter:none;transform:scaleY(1.12)}
+.score p{margin-top:14px;color:var(--sub);font-size:14px}
 
-    /* ---------- video stage ---------- */
-    .stage-wrap { max-width: 1280px; }
-    .stage { position: relative; border-radius: 24px; padding: 16px; background: linear-gradient(160deg, #131538, #0d0e2c); border: 1px solid var(--line);
-      box-shadow: var(--shadow); }
-    .stage::before { content: ""; position: absolute; inset: -1px; border-radius: 25px; padding: 1px; pointer-events: none;
-      background: linear-gradient(140deg, rgba(108, 108, 245, 0.55), transparent 35%, transparent 65%, rgba(25, 211, 162, 0.5));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-    .media { position: relative; aspect-ratio: 16 / 9; border-radius: 15px; overflow: hidden; background: #05061a; isolation: isolate; }
-    .media .thumb { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.35s var(--ease);
-      background: radial-gradient(700px 380px at 30% 20%, rgba(108, 108, 245, 0.35), transparent 65%), radial-gradient(500px 300px at 90% 90%, rgba(25, 211, 162, 0.22), transparent 60%), #0d0f30; }
-    .media .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
-    .media .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 6, 26, 0.08), rgba(5, 6, 26, 0.55)); }
-    .media .thumb:hover img { transform: scale(1.03); }
-    .media .thumb-title { position: absolute; z-index: 1; left: 0; right: 0; bottom: 54px; text-align: center; padding: 0 20px;
-      font-family: var(--display); font-size: clamp(17px, 2.2vw, 26px); color: rgba(255, 255, 255, 0.9); text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6); }
-    .play { position: absolute; z-index: 2; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; display: grid; place-items: center;
-      background: var(--mint); color: #04140e; font-size: 28px; border: 4px solid rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 0 rgba(25, 211, 162, 0.55);
-      animation: pulse 2.2s infinite; transition: transform 0.25s var(--ease); }
-    .play i { margin-left: 5px; }
-    .media .thumb:hover .play { transform: scale(1.08); }
-    @keyframes pulse { 70% { box-shadow: 0 0 0 22px rgba(25, 211, 162, 0); } 100% { box-shadow: 0 0 0 0 rgba(25, 211, 162, 0); } }
-    .media .label { position: absolute; z-index: 2; left: 16px; bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: rgba(5, 6, 26, 0.72); color: #fff; backdrop-filter: blur(4px); }
-    .pill.t { background: var(--coral); }
-    .media video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; opacity: 0; transition: opacity 0.4s; }
-    .media.playing video { opacity: 1; } .media.playing .thumb { opacity: 0; pointer-events: none; }
-    .media .close { position: absolute; z-index: 4; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 12px; display: none; place-items: center; background: rgba(5, 6, 26, 0.7); color: #fff; }
-    .media.playing .close { display: grid; }
-    .media .spinner { position: absolute; z-index: 3; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%;
-      border: 5px solid rgba(255, 255, 255, 0.18); border-top-color: var(--mint); animation: spin 0.9s linear infinite; display: none; }
-    .media.loading .spinner { display: block; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .media .endcap, .media .err { position: absolute; z-index: 5; inset: 0; display: none; place-items: center; text-align: center; padding: 18px; background: rgba(9, 10, 34, 0.92); color: #fff; }
-    .media.ended .endcap, .media.failed .err { display: grid; }
-    .endcap .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
-    .playlist { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 30px; }
-    .playlist button { display: flex; align-items: baseline; gap: 10px; padding: 10px 8px; text-align: left; color: var(--ink2); border-radius: 10px; transition: background 0.2s, color 0.2s; }
-    .playlist button:hover { background: rgba(255, 255, 255, 0.05); color: var(--ink); }
-    .playlist button.on { color: var(--mint); }
-    .playlist .t { font-family: var(--mono); font-size: 13px; color: var(--mint); }
-    .playlist .dots { flex: 1; border-bottom: 1px dashed rgba(255, 255, 255, 0.18); transform: translateY(-4px); }
-    .playlist .n { font-weight: 600; font-size: 14.5px; }
-    .hl { margin-top: 56px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; }
-    .hl .media { border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow); }
-    .hl .play { width: 66px; height: 66px; margin: -33px 0 0 -33px; font-size: 20px; }
-    .hl-text h3 { font-size: clamp(24px, 3vw, 32px); }
-    .hl-text > p { color: var(--ink2); margin-top: 8px; }
-    .scenes { list-style: none; margin-top: 18px; display: grid; gap: 8px; counter-reset: c; }
-    .scenes li { counter-increment: c; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
-    .scenes li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono); color: var(--mint); font-size: 12.5px; }
-    .scenes li span { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+/* ===== pipeline ===== */
+#pipeline{background:#fff}
+.pflow{display:grid;grid-template-columns:1.1fr 40px 1fr 40px 1fr 40px .8fr;align-items:stretch;margin-top:48px}
+.pcol{background:var(--bg);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.pcol h3{font-size:15px;color:var(--coral);font-family:var(--num);letter-spacing:.05em}
+.pcol .item{font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.pcol p{font-size:13px;color:var(--sub)}
+.pcol.dbc{background:var(--navy);color:#fff}.pcol.dbc p{color:#b9bbd6}.pcol.dbc .item{background:var(--suit);box-shadow:none}
+.parr{display:grid;place-items:center;color:var(--coral);font-weight:800;font-size:22px}
+.sim{margin-top:26px;display:grid;grid-template-columns:1fr 1.3fr;gap:22px;align-items:stretch}
+.simcard{border-radius:var(--r);padding:26px;background:var(--navy);color:#fff}
+.simcard h3{font-size:19px;margin-bottom:6px}.simcard p{color:#b9bbd6;font-size:14px;margin-bottom:16px}
+.simtab{background:var(--bg);border-radius:var(--r);padding:20px 22px;box-shadow:inset 0 0 0 1px var(--line);font-family:var(--mono);font-size:13px}
+.simtab .row{display:grid;grid-template-columns:1fr auto;padding:9px 6px;border-bottom:1px dashed var(--line);gap:12px;min-height:40px}
+.simtab .row:last-of-type{border:0}
+.simtab .tg{font:700 12px var(--sans);padding:2px 10px;border-radius:999px;align-self:center}
+.simtab .tg.new{background:#e5faf4;color:#0b8a68}.simtab .tg.upd{background:#fff0ec;color:var(--coral)}
+.simtab .sum{margin-top:10px;font:700 14px var(--sans);display:flex;justify-content:space-between;color:var(--navy)}
+.simtab .empty{color:var(--sub);padding:22px 4px;font-family:var(--sans)}
+.tiny{font-size:12.5px;color:var(--sub);margin-top:10px}
 
-    /* ---------- journey (light section) ---------- */
-    .light { background: var(--paper); color: var(--paper-ink); }
-    .light .sec-head p { color: var(--paper-sub); }
-    .light .kicker { color: var(--mint-d); }
-    .rail-track { position: relative; margin-top: 10px; }
-    .rail-track::before { content: ""; position: absolute; left: 4%; right: 4%; top: 33px; height: 2px; background: linear-gradient(90deg, var(--mint), var(--violet), var(--coral)); opacity: 0.5; }
-    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; position: relative; }
-    .jstep { text-align: center; }
-    .jstep .pin { position: relative; z-index: 1; width: 66px; height: 66px; margin: 0 auto; border-radius: 20px; display: grid; place-items: center; font-size: 22px;
-      background: #fff; border: 2px solid var(--paper-line); color: var(--violet); box-shadow: 0 10px 26px rgba(15, 16, 51, 0.1); transition: transform 0.35s var(--ease), border-color 0.3s; }
-    .jstep:hover .pin { transform: translateY(-5px); border-color: var(--mint); color: var(--mint-d); }
-    .jstep .no { display: inline-block; margin-top: 12px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; color: var(--mint-d); }
-    .jstep h3 { font-size: 19px; margin-top: 4px; }
-    .jstep p { color: var(--paper-sub); font-size: 13.5px; margin-top: 5px; }
-    .formula-bar { margin-top: 48px; padding: 26px 30px; border-radius: 20px; background: #fff; border: 1px solid var(--paper-line); box-shadow: 0 16px 40px rgba(15, 16, 51, 0.08); }
-    .formula-bar h3 { font-size: 21px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .formula-bar h3 .mono { font-size: 13px; color: var(--paper-sub); font-weight: 500; }
-    .fbar { display: flex; height: 18px; border-radius: 9px; overflow: hidden; margin-top: 16px; background: var(--paper-line); }
-    .fbar span { display: block; height: 100%; width: 0; transition: width 1.2s var(--ease); }
-    .fbar .s1 { background: var(--violet); } .fbar .s2 { background: var(--mint); } .fbar .s3 { background: var(--coral); }
-    .fleg { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 13.5px; color: var(--paper-sub); }
-    .fleg b { color: var(--paper-ink); }
-    .fleg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+/* ===== roles ===== */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:70px}
+.idcard{position:relative;background:#fff;border-radius:26px;padding:62px 24px 24px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
+.idcard:hover{transform:translateY(-8px) rotate(-.6deg)}
+.idcard::before{content:"";position:absolute;top:-46px;left:50%;width:6px;height:56px;margin-left:-3px;background:linear-gradient(var(--coral),#c9381e);border-radius:3px}
+.idcard::after{content:"";position:absolute;top:16px;left:50%;width:54px;height:12px;margin-left:-27px;border-radius:8px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line)}
+.idcard .tag{display:inline-block;font:800 12px var(--num);letter-spacing:.1em;padding:3px 12px;border-radius:999px;color:#fff;background:var(--navy)}
+.idcard.t2 .tag{background:var(--coral)}.idcard.t3 .tag{background:var(--mint);color:var(--navy)}
+.idcard h3{font-size:24px;margin:12px 0 14px;letter-spacing:-.02em}
+.idcard dl{display:grid;gap:10px}
+.idcard dt{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.04em}
+.idcard dd{font-size:14.5px;font-weight:600;margin-top:1px}
+.idcard dd.bad{color:var(--coral)}.idcard dd.good{color:#0b8a68}
+.term{margin-top:30px;background:var(--navy);border-radius:22px;padding:22px 26px;font-family:var(--mono);font-size:13.5px;color:#d9dbf0;overflow-x:auto;line-height:1.9}
+.term .c{color:#8e90b4}.term .k{color:var(--mint)}.term .e{color:var(--coral)}
 
-    /* ---------- features ---------- */
-    .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .feat { padding: 24px 22px; border-radius: 18px; background: linear-gradient(165deg, var(--panel2), var(--panel)); border: 1px solid var(--line);
-      display: flex; flex-direction: column; gap: 9px; transition: transform 0.35s var(--ease), border-color 0.3s; }
-    .feat:hover { transform: translateY(-6px); border-color: rgba(143, 161, 255, 0.5); }
-    .feat .top { display: flex; align-items: center; gap: 10px; }
-    .feat .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 16px; background: rgba(108, 108, 245, 0.16); color: var(--sky); }
-    .feat .badge { margin-left: auto; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; padding: 4px 9px; border-radius: 7px; background: rgba(25, 211, 162, 0.12); color: var(--mint); }
-    .feat h3 { font-size: 18.5px; }
-    .feat p { color: var(--ink2); font-size: 14px; }
-    .feat .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .feat .tags span { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); color: var(--ink2); }
-    .feat .seek { margin-top: auto; padding-top: 8px; align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; font-weight: 700; font-size: 13.5px; color: var(--mint); }
-    .feat .seek i { transition: transform 0.25s var(--ease); }
-    .feat .seek:hover i { transform: translateX(4px); }
+/* ===== arch ===== */
+#arch{background:#fff}
+.arch{margin-top:48px;display:grid;grid-template-columns:1fr 36px 1.25fr 36px 1fr;gap:0;align-items:stretch}
+.node-box{border-radius:22px;padding:20px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:10px;justify-content:center}
+.node-box h3{font-size:13px;font-family:var(--num);letter-spacing:.08em;color:var(--coral)}
+.node-box .n{border-radius:14px;padding:12px 14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:14.5px}
+.node-box .n small{display:block;color:var(--sub);font-weight:500;font-size:12.5px}
+.node-box.api{background:var(--navy);color:#fff;box-shadow:none}
+.node-box.api .n{background:var(--suit);box-shadow:none}.node-box.api .n small{color:#b9bbd6}
+.arch .parr{font-size:22px}
+.cicd{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:22px 26px;border-radius:var(--r);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-weight:700}
+.cicd span.s{padding:8px 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14px}
+.cicd span.s.g{background:var(--navy);color:#fff;box-shadow:none}
+.cicd i{font-style:normal;color:var(--coral)}
+.cicd p{width:100%;font-weight:500;color:var(--sub);font-size:14px}
 
-    /* ---------- decision log ---------- */
-    .logs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .log { border-radius: 18px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; transition: transform 0.35s var(--ease); }
-    .log:hover { transform: translateY(-5px); }
-    .log .head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .log .head .lv { color: var(--gold); }
-    .log .body { padding: 18px; }
-    .log h3 { font-size: 18px; margin-bottom: 12px; }
-    .log dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); margin-top: 10px; }
-    .log dd { font-size: 13.5px; color: var(--ink2); margin-top: 3px; }
-    .log dd.ok { color: var(--mint); font-weight: 600; }
-    .log .resolved { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--mint);
-      padding: 4px 10px; border-radius: 7px; border: 1px solid rgba(25, 211, 162, 0.35); }
+/* ===== decisions ===== */
+.qa{margin-top:44px;display:grid;gap:12px;max-width:900px}
+details{background:#fff;border-radius:22px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+details[open]{box-shadow:inset 0 0 0 2px var(--navy)}
+summary{list-style:none;cursor:pointer;padding:22px 26px;font-weight:800;font-size:18px;display:flex;gap:14px;align-items:center;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary .q{font:800 13px var(--num);color:#fff;background:var(--coral);border-radius:8px;padding:3px 9px;flex:none}
+summary::after{content:"+";margin-left:auto;font:700 26px var(--num);color:var(--sub);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+.ans{padding:0 26px 24px 26px;color:var(--sub);font-size:15.5px;max-width:760px}
+.ans code{font-family:var(--mono);font-size:13px;background:var(--bg);padding:2px 8px;border-radius:6px;color:var(--navy)}
+.ans .src{display:block;margin-top:10px;font:500 12.5px var(--mono);color:#0b8a68}
 
-    /* ---------- links ---------- */
-    .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .lnk { display: flex; gap: 15px; align-items: center; padding: 20px 22px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line);
-      transition: transform 0.3s var(--ease), border-color 0.3s; }
-    .lnk:hover { transform: translateY(-4px); border-color: rgba(25, 211, 162, 0.45); }
-    .lnk .ic { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 19px; background: linear-gradient(135deg, var(--violet), var(--mint)); color: #fff; }
-    .lnk b { display: block; font-size: 15.5px; } .lnk small { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
-    .try { margin-top: 26px; padding: 20px 26px; border-radius: 18px; background: linear-gradient(120deg, rgba(25, 211, 162, 0.1), rgba(108, 108, 245, 0.1));
-      border: 1px solid rgba(25, 211, 162, 0.3); display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; font-size: 14.5px; }
-    .try code { font-family: var(--mono); background: rgba(255, 255, 255, 0.08); padding: 3px 9px; border-radius: 7px; color: var(--mint); }
-    footer.site { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--muted); font-size: 13.5px; }
-    footer .row { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
-    #toTop { position: fixed; right: 20px; bottom: 20px; z-index: 50; width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center;
-      background: var(--mint); color: #04140e; box-shadow: var(--glow-m); opacity: 0; transform: translateY(16px); pointer-events: none; transition: all 0.3s var(--ease); }
-    #toTop.show { opacity: 1; transform: none; pointer-events: auto; }
+/* ===== fixes ===== */
+#fixes{background:#fff}
+.fixes{margin-top:44px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.fix{border-radius:var(--r);padding:28px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.fix .no{font:800 13px var(--num);color:var(--coral);letter-spacing:.12em}
+.fix h3{font-size:19px;margin:6px 0 14px}
+.fix .before,.fix .after{font-size:14.5px;padding:12px 14px;border-radius:14px;display:flex;gap:10px}
+.fix .before{background:#fff;color:var(--sub)}
+.fix .before s{text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.fix .after{background:var(--navy);color:#fff;margin-top:8px}
+.fix .lab{font:800 11px var(--num);letter-spacing:.08em;flex:none;padding-top:3px}
+.fix .before .lab{color:var(--coral)}.fix .after .lab{color:var(--mint)}
+.fix .why{margin-top:12px;font-size:13.5px;color:var(--sub)}
 
-    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
-    .reveal.in { opacity: 1; transform: none; }
-    .d1 { transition-delay: 0.08s; } .d2 { transition-delay: 0.16s; }
+/* ===== team ===== */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.biz{background:#fff;border-radius:22px;padding:26px 22px;box-shadow:inset 0 0 0 1px var(--line);border-top:6px solid var(--navy);position:relative;transition:transform .25s}
+.biz:hover{transform:translateY(-6px)}
+.biz:nth-child(2){border-top-color:var(--coral)}.biz:nth-child(3){border-top-color:var(--mint)}.biz:nth-child(4){border-top-color:var(--suit)}
+.biz .av{width:54px;height:54px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;margin-bottom:14px}
+.biz h3{font-size:20px}.biz .role{color:var(--coral);font-weight:700;font-size:14px;margin:2px 0 10px}
+.biz p{font-size:14px;color:var(--sub)}
+.biz .present{position:absolute;top:16px;right:14px;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--navy)}
 
-    @media (max-width: 1080px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .console { max-width: 520px; margin-inline: auto; }
-      .cards, .feats, .logs, .links { grid-template-columns: repeat(2, 1fr); }
-      .hl { grid-template-columns: 1fr; }
-      .steps-grid { grid-template-columns: repeat(2, 1fr); gap: 26px 16px; }
-      .rail-track::before { display: none; }
-      .playlist { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 900px) {
-      .nav-links, .nav-cta { display: none; }
-      .burger { display: block; }
-    }
-    @media (max-width: 640px) {
-      section.block { padding: 72px 0; }
-      .cards, .feats, .logs, .links, .playlist, .steps-grid { grid-template-columns: 1fr; }
-      .play { width: 66px; height: 66px; margin: -33px 0 0 -33px; font-size: 20px; }
-      .chip-float { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-      .reveal { opacity: 1; transform: none; }
-      .metric .fill, .fbar span { width: var(--w) !important; }
-      .dial .arc { stroke-dashoffset: var(--off) !important; }
-    }
-  </style>
+/* ===== final ===== */
+.final{text-align:center;padding:130px 0 90px;background:radial-gradient(800px 380px at 50% 0,rgba(25,211,162,.2),transparent 70%),var(--navy);color:#fff}
+.final .big{font:800 clamp(60px,12vw,140px)/1 var(--num);color:var(--mint);letter-spacing:-.04em}
+.final h2{margin-top:10px}
+.final .cta{justify-content:center}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:900px;margin:44px auto 0;text-align:left}
+.links a{display:flex;flex-direction:column;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:.2s}
+.links a:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.links b{font-size:15px}.links small{color:#9fa1c0;font-size:12.5px;word-break:break-all}
+footer.foot{background:#0a0b26;color:#8e90b4;text-align:center;padding:30px 24px 40px;font-size:13px;line-height:1.8}
+
+/* ===== responsive ===== */
+@media (min-width:1500px){.rail a span{opacity:1;transform:none;background:none;color:#9fa1c0;padding:0}.rail a.on span{color:var(--coral)}}
+@media (max-width:1199px){.rail{display:none}.chips{display:block}}
+@media (max-width:1100px){
+  .stagewrap{grid-template-columns:minmax(0,1fr)}
+  .chap{max-height:none}.chap ol{max-height:none;flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .chap button{flex:none;width:auto;white-space:nowrap;background:rgba(255,255,255,.06)}
+  .chap h3{display:none}.chap{padding:10px}
+  .jrail{grid-template-columns:repeat(2,1fr);row-gap:70px}.jrail::before{display:none}
+  .pflow{grid-template-columns:1fr;gap:8px}.parr{transform:rotate(90deg);height:26px}
+  .arch{grid-template-columns:1fr;gap:8px}.arch .parr{transform:rotate(90deg);height:26px}
+  .team{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  nav.menu,.hud-score,.hbar>.btn{display:none}.burger{display:block}
+  .hero .wrap{grid-template-columns:1fr;gap:44px}.hero{padding-top:110px}
+  .why-grid{grid-template-columns:1fr}.tile.big{grid-row:auto}
+  .cards3{grid-template-columns:1fr;gap:64px}
+  .sim{grid-template-columns:1fr}
+  .fixes{grid-template-columns:1fr}
+  .hlcard{grid-template-columns:minmax(0,1fr)}
+  .links{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .sec{padding:84px 0}.jrail{grid-template-columns:1fr}.team{grid-template-columns:1fr}
+  .links{grid-template-columns:1fr}.vplay{width:72px;height:72px}.vplay svg{width:28px;height:28px}
+  .btn-lg{height:54px;padding:0 24px;font-size:16px}
+  .hud em::after{display:none}
+  summary{padding:18px;font-size:16px}.ans{padding:0 18px 20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <div id="progress" aria-hidden="true"></div>
-  <header class="site">
-    <div class="container nav">
-      <a href="#home" class="logo" aria-label="jobpick 포트폴리오 처음으로"><span class="logo-mark"><i class="fa-solid fa-user-tie"></i></span>job<span class="pick">pick</span></a>
-      <nav class="nav-links" aria-label="섹션 이동"></nav>
-      <a class="btn btn-mint nav-cta" href="#video"><i class="fa-solid fa-circle-play"></i>온라인 발표 보기</a>
-      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+
+<header id="top">
+  <div class="hbar">
+    <a class="logo" href="#home" aria-label="jobpick 처음으로"><img src="frontend/public/favicon.svg" alt="" width="34" height="34" /><span>job<b>pick</b></span></a>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="#why">문제 정의</a><a href="#video">발표 영상</a><a href="#journey">Pick 여정</a><a href="#roles">권한</a><a href="#decisions">기술 결정</a><a href="#team">팀</a>
+    </nav>
+    <span class="hspace"></span>
+    <span class="hud-score" id="hudScore" title="스크롤하면 합격까지의 거리가 줄어듭니다"><small>PICK SCORE</small><b id="score">0</b><small>/ 합격선 80</small></span>
+    <a class="btn btn-mint" href="#video" data-goto-video><span aria-hidden="true">▶</span>온라인 발표 보기</a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="hud" id="hud" aria-hidden="true"><i id="hudFill"></i><em></em></div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim" id="scrim"></div>
+  <aside>
+    <a class="dl" href="#why">문제 정의 <span>→</span></a>
+    <a class="dl" href="#video">발표 영상 <span>→</span></a>
+    <a class="dl" href="#journey">Pick 여정 <span>→</span></a>
+    <a class="dl" href="#roles">권한 <span>→</span></a>
+    <a class="dl" href="#decisions">기술 결정 <span>→</span></a>
+    <a class="dl" href="#team">팀 <span>→</span></a>
+    <a class="btn btn-mint" href="#video" data-goto-video>▶ 온라인 발표 보기</a>
+    <a class="btn btn-line" href="https://jobpick.onrender.com" target="_blank" rel="noopener">라이브 서비스</a>
+  </aside>
+</div>
+
+<nav class="rail" id="rail" aria-label="채용 단계"></nav>
+<div class="chips" id="chips" aria-label="채용 단계"></div>
+
+<main>
+<!-- ================= 01 접수 · 히어로 ================= -->
+<section class="hero" id="home" data-stage>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i>생성형 AI &amp; RPA 기반 맞춤형 커리어 컨설팅</span>
+      <h1>공고를 <em>넘기고</em>,<br />합격을 고르다.</h1>
+      <p class="sub">공식 오픈 API로 채용 공고를 모으고, 카드를 넘기며 고르면 부족한 역량과 보완 순서를 알려 줘요. 점수가 아니라, 합격선까지의 <b style="color:#fff">거리</b>를 줄이는 서비스입니다.</p>
+      <div class="cta">
+        <a class="btn btn-mint btn-lg" href="https://jobpick.onrender.com" target="_blank" rel="noopener"><span aria-hidden="true">🚀</span>라이브 서비스</a>
+        <a class="btn btn-ghost btn-lg" href="#video" data-goto-video><span aria-hidden="true">▶</span>온라인 발표 보기</a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/fsclass-n/jobpick" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="note">무료 서버라 라이브 서비스 첫 접속은 최대 1분 걸릴 수 있어요.</p>
+      <div class="team-chips" id="teamChips"></div>
     </div>
-  </header>
-  <div class="drawer-bg" id="drawerBg"></div>
-  <aside class="drawer" id="drawer" aria-label="모바일 메뉴"></aside>
-
-  <main>
-    <!-- ================= HERO ================= -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="reveal">
-          <span class="eyebrow"><span class="dot"></span>AI × RPA 맞춤형 커리어 컨설팅 · 실제 운영 중</span>
-          <h1>job<span class="pick">pick</span></h1>
-          <p class="tag">공고를 고르는 서비스가 아니라,<br /><mark>합격까지의 거리</mark>를 줄여 주는 커리어 코치</p>
-          <p class="lead">공공 API로 실제 채용 공고를 수집하고, 생성형 AI가 공고의 자격요건·우대사항·인재상을 내 자소서와 대조해 Pick Score로 합격 거리를 계산합니다. 매칭 → 갭 분석 → 자소서 리라이팅 → 모의면접이 하나의 여정으로 이어집니다.</p>
-          <div class="sources" aria-label="실제 공고 수집 소스">
-            <span><i class="fa-solid fa-building-columns"></i>나라일터 공공 API</span>
-            <span><i class="fa-solid fa-city"></i>서울 일자리플러스센터</span>
-            <span><i class="fa-solid fa-map-pin"></i>경기 잡아바(경기데이터드림)</span>
-          </div>
-          <div class="ctas">
-            <a class="btn btn-mint" href="https://jobpick.onrender.com" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i>라이브 서비스</a>
-            <a class="btn btn-ghost" href="#video"><i class="fa-solid fa-circle-play"></i>온라인 발표 보기</a>
-            <a class="btn btn-ghost" href="https://github.com/fsclass-n/jobpick" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
-          </div>
-          <div class="team">
-            <div class="avs"><span>박</span><span>이</span><span>김</span><span>홍</span></div>
-            <span>박미금(조장) · 이오리 · 김모란 · 홍기흥 — 4인 팀 프로젝트</span>
-          </div>
-        </div>
-
-        <div class="reveal d1" style="position:relative">
-          <span class="chip-float a"><i class="fa-solid fa-crosshairs"></i> 목표 공고 설정</span>
-          <span class="chip-float b"><i class="fa-solid fa-robot"></i> Gemini 분석</span>
-          <div class="console" aria-label="Pick Score 대시보드 미리보기">
-            <div class="bar"><i></i><i></i><i></i><b>PICK SCORE / journey</b></div>
-            <div class="score">
-              <div class="dial">
-                <svg width="118" height="118" viewBox="0 0 118 118" aria-hidden="true">
-                  <defs><linearGradient id="gradDial" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19d3a2"/><stop offset="1" stop-color="#8fa1ff"/></linearGradient></defs>
-                  <circle class="arc-bg" cx="59" cy="59" r="50" fill="none" stroke-width="11"/>
-                  <circle class="arc" id="dialArc" cx="59" cy="59" r="50" fill="none" stroke-width="11"/>
-                </svg>
-                <div class="num"><div><span id="dialNum">0</span><small>PICK SCORE</small></div></div>
-              </div>
-              <div class="meta"><b>합격선 80점까지</b><p id="dialGap">80점 남음 · 여정을 시작하세요</p></div>
-            </div>
-            <div class="metric m1"><div class="row"><b>서류 적합도</b><span>50%</span></div><div class="track"><i class="fill" style="--w:62%"></i></div></div>
-            <div class="metric m2"><div class="row"><b>역량 커버리지</b><span>30%</span></div><div class="track"><i class="fill" style="--w:48%"></i></div></div>
-            <div class="metric m3"><div class="row"><b>면접 준비도</b><span>20%</span></div><div class="track"><i class="fill" style="--w:55%"></i></div></div>
-            <div class="hint"><i class="fa-solid fa-lightbulb"></i> Pick Score = 서류 적합도 50% + 역량 커버리지 30% + 면접 준비도 20%</div>
-          </div>
+    <div class="deckwrap">
+      <div class="deck-head"><span><b>TODAY'S DECK</b><br /><span id="deckCount">오늘의 공고 1 / 4</span></span><span id="deckStat">Pick 0 · Pass 0</span></div>
+      <div class="deck" id="deck" tabindex="0" aria-label="오늘의 공고 카드. 오른쪽 방향키 Pick, 왼쪽 방향키 패스">
+        <div class="ddone" id="ddone"><h3>오늘의 Pick 완료 ✓</h3><p id="ddoneTxt"></p><a class="btn btn-mint" href="#video" data-goto-video>▶ 온라인 발표 보기</a></div>
+        <div class="dctrl">
+          <button class="pass" id="bPass" aria-label="패스">✕</button>
+          <button class="undo" id="bUndo" aria-label="되돌리기" disabled>↩</button>
+          <button class="pick" id="bPick" aria-label="Pick">✓</button>
         </div>
       </div>
-    </section>
-
-    <!-- pipeline strip -->
-    <div class="pipe" aria-label="데이터 파이프라인"><div class="container">
-      <span class="node"><i class="fa-solid fa-satellite-dish"></i>공공 API 수집</span><span class="arr"><i class="fa-solid fa-angle-right"></i></span>
-      <span class="node"><i class="fa-solid fa-filter"></i>개발직 필터 · 스킬 추출</span><span class="arr"><i class="fa-solid fa-angle-right"></i></span>
-      <span class="node"><i class="fa-solid fa-database"></i>external_id upsert</span><span class="arr"><i class="fa-solid fa-angle-right"></i></span>
-      <span class="node"><i class="fa-solid fa-wand-magic-sparkles"></i>Gemini 정형화</span><span class="arr"><i class="fa-solid fa-angle-right"></i></span>
-      <span class="node"><i class="fa-solid fa-bullseye"></i>적합도 · Pick Score</span>
-    </div></div>
-
-    <!-- ================= PROBLEM ================= -->
-    <section class="block" id="why">
-      <div class="container">
-        <div class="sec-head center reveal">
-          <span class="kicker"><i class="fa-solid fa-circle-question"></i>THE PROBLEM</span>
-          <h2>공고와 자소서 사이, 감으로 메우던 거리</h2>
-          <p>수집도 비교도 사람이 하던 구간을 RPA와 AI가 이어 줍니다.</p>
-        </div>
-        <div class="cards">
-          <article class="pcard reveal"><span class="glow"></span><span class="ic"><i class="fa-solid fa-layer-group"></i></span><h3>흩어진 공고</h3><p>나라일터·지자체 포털·민간 채용 사이트에 흩어진 공고를 매번 찾아다녀야 합니다.</p></article>
-          <article class="pcard reveal d1"><span class="glow"></span><span class="ic"><i class="fa-solid fa-scale-unbalanced"></i></span><h3>감으로 하는 자소서</h3><p>공고의 자격요건·우대사항·인재상과 내 이력이 얼마나 맞는지 객관적으로 알기 어렵습니다.</p></article>
-          <article class="pcard reveal d2"><span class="glow"></span><span class="ic"><i class="fa-solid fa-person-chalkboard"></i></span><h3>연습 없는 면접</h3><p>서류를 고쳐도 면접에서 꼬리 질문에 무너지면, 준비가 끊긴 채 끝납니다.</p></article>
-        </div>
-        <p class="bigquote reveal">수집은 <mark>RPA</mark>가, 비교와 첨삭은 <mark>AI</mark>가,<br />걷는 건 구직자가.</p>
-      </div>
-    </section>
-
-    <!-- ================= VIDEO ================= -->
-    <section class="block" id="video" style="padding-top:20px">
-      <div class="container stage-wrap">
-        <div class="sec-head reveal">
-          <span class="kicker"><i class="fa-solid fa-tower-broadcast"></i>ONLINE PRESENTATION</span>
-          <h2>온라인 발표 · 10분 시연</h2>
-          <p>기술 발표와 실제 운영 서비스 시연(일반 회원 · 테스트 관리자 · 관리자)을 담았습니다. 썸네일을 누르면 이 자리에서 바로 재생되고, 아래 장면 목록으로 원하는 구간에 이동합니다.</p>
-        </div>
-        <div class="stage reveal"><div class="media" id="featured"></div></div>
-        <div class="playlist reveal" id="chapters" aria-label="챕터 이동"></div>
-
-        <div class="hl">
-          <div class="media reveal" id="highlight"></div>
-          <div class="hl-text reveal d1">
-            <span class="kicker"><i class="fa-solid fa-bolt"></i>3-MIN HIGHLIGHT</span>
-            <h3>바쁜 면접관을 위한 3분 요약</h3>
-            <p>10분 영상에서 핵심 장면만 골라 이었습니다.</p>
-            <ol class="scenes" id="scenes"></ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= JOURNEY (light) ================= -->
-    <section class="block light" id="journey">
-      <div class="container">
-        <div class="sec-head center reveal">
-          <span class="kicker"><i class="fa-solid fa-route"></i>THE JOURNEY</span>
-          <h2>하나의 Pick 여정, 4단계</h2>
-          <p>스크랩에서 시작해 면접까지 — 모든 행동이 Pick Score에 반영됩니다.</p>
-        </div>
-        <div class="rail-track">
-          <div class="steps-grid">
-            <div class="jstep reveal"><span class="pin"><i class="fa-solid fa-crosshairs"></i></span><span class="no">STEP 01</span><h3>Match</h3><p>실데이터 공고 카드 · 적합도% · 소스 배지 · 스크랩 &amp; 목표 공고 설정</p></div>
-            <div class="jstep reveal d1"><span class="pin"><i class="fa-solid fa-chart-column"></i></span><span class="no">STEP 02</span><h3>Gap</h3><p>Pick한 공고들의 요구 역량 집계 → 부족 역량 TOP · 주차별 보완 플랜</p></div>
-            <div class="jstep reveal d2"><span class="pin"><i class="fa-solid fa-pen-nib"></i></span><span class="no">STEP 03</span><h3>Rewrite</h3><p>문항별 원문 vs AI 제안 diff · 키워드 하이라이트 · 수락 시 점수 반영</p></div>
-            <div class="jstep reveal d2"><span class="pin"><i class="fa-solid fa-comments"></i></span><span class="no">STEP 04</span><h3>Rehearse</h3><p>면접관 페르소나 3종 · 압박/꼬리 질문 · 답변 즉시 채점</p></div>
-          </div>
-        </div>
-        <div class="formula-bar reveal">
-          <h3><i class="fa-solid fa-gauge-high" style="color:var(--mint-d)"></i>Pick Score 산식 <span class="mono">합격선 80점 · 신규 사용자는 0점에서 시작</span></h3>
-          <div class="fbar"><span class="s1" style="--w:50%"></span><span class="s2" style="--w:30%"></span><span class="s3" style="--w:20%"></span></div>
-          <div class="fleg">
-            <span><i style="background:var(--violet)"></i>서류 적합도 <b>50%</b> — 리라이팅 수락 문항 비율</span>
-            <span><i style="background:var(--mint)"></i>역량 커버리지 <b>30%</b> — 보유 선언 역량 비율</span>
-            <span><i style="background:var(--coral)"></i>면접 준비도 <b>20%</b> — 모의면접 평균</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FEATURES ================= -->
-    <section class="block" id="features">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="kicker"><i class="fa-solid fa-cubes"></i>CORE FEATURES</span>
-          <h2>핵심 기능</h2>
-          <p>모두 실제 구현된 동작입니다. '영상에서 보기'를 누르면 위 10분 영상이 해당 장면으로 이동합니다.</p>
-        </div>
-        <div class="feats" id="featGrid"></div>
-      </div>
-    </section>
-
-    <!-- ================= DECISION LOG ================= -->
-    <section class="block" id="log" style="padding-top:20px">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="kicker"><i class="fa-solid fa-bug-slash"></i>DECISION LOG</span>
-          <h2>실제로 부딪힌 문제와 해결</h2>
-          <p>문제 → 원인 → 해결 → 검증 순서로 정리한 개발 로그입니다.</p>
-        </div>
-        <div class="logs">
-          <article class="log reveal">
-            <div class="head"><span>CASE #01 · DATA</span><span class="lv">API SPEC</span></div>
-            <div class="body"><h3>문서와 다른 실제 API 응답</h3>
-              <dl><dt>문제</dt><dd>문서 기준으로 짠 파서가 실제 호출에서 전부 실패</dd>
-                <dt>원인</dt><dd>나라일터는 XML이 아닌 JSON, 서울 GetJobInfo는 ERROR-500, 경기도 서비스명 불일치</dd>
-                <dt>해결</dt><dd class="ok">실제 응답을 프로브해 서비스명 재발견(recMntList·GGJOBABARECRUSTM), 필드 재매핑</dd>
-                <dt>검증</dt><dd>실키로 3개 소스 93건 수집 확인</dd></dl>
-              <span class="resolved"><i class="fa-solid fa-check"></i>RESOLVED</span></div>
-          </article>
-          <article class="log reveal d1">
-            <div class="head"><span>CASE #02 · PARSING</span><span class="lv">FALSE+</span></div>
-            <div class="body"><h3>비개발 공고 오탐</h3>
-              <dl><dt>문제</dt><dd>'홀서버'·'금형개발'·'시스템창호'가 개발직으로 수집, 363건 중 대부분 무관</dd>
-                <dt>원인</dt><dd>'서버'/'개발' 단어 단독 매칭, 'C'가 React의 'c'에 부분 일치</dd>
-                <dt>해결</dt><dd class="ok">복합 긍정 패턴 + 비IT 차단 목록 + 단어 경계 토큰 매칭, 한글 별칭(자바·스프링)</dd>
-                <dt>검증</dt><dd>363 → 30건 정제 후 수동 검수</dd></dl>
-              <span class="resolved"><i class="fa-solid fa-check"></i>RESOLVED</span></div>
-          </article>
-          <article class="log reveal d2">
-            <div class="head"><span>CASE #03 · AUTH/OPS</span><span class="lv">ENV</span></div>
-            <div class="body"><h3>관리자 인증과 배포 타이밍</h3>
-              <dl><dt>문제</dt><dd>환경 변수를 넣었는데 관리자 로그인이 503, 운영에서 접근 불가</dd>
-                <dt>원인</dt><dd>변수는 컨테이너 시작 시 주입 — 저장 후 재배포 전 인스턴스가 구성을 못 읽음</dd>
-                <dt>해결</dt><dd class="ok">access_key → 이메일+비밀번호 인증으로 교체(5회 실패 15분 잠금 유지), 상태별 에러 구분</dd>
-                <dt>검증</dt><dd>로컬 401/토큰 발급 확인, 운영 재배포 절차 문서화</dd></dl>
-              <span class="resolved"><i class="fa-solid fa-check"></i>RESOLVED</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= LINKS ================= -->
-    <section class="block" id="links" style="padding-top:20px">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="kicker"><i class="fa-solid fa-link"></i>TRY IT</span>
-          <h2>직접 확인해 보세요</h2>
-          <p>Render 무료 인스턴스는 첫 접속 시 깨어나는 데 최대 1분이 걸릴 수 있습니다.</p>
-        </div>
-        <div class="links" id="linkGrid"></div>
-        <div class="try reveal">
-          <b><i class="fa-solid fa-key"></i> 체험 방법</b>
-          <span>가입 없이 <code>/login → 샘플 데이터로 바로 체험</code></span>
-          <span>소셜 로그인 <code>Google · Naver · Kakao</code> 실제 OAuth</span>
-          <span>테스트 관리자(읽기 전용 콘솔) <code>/login 하단</code></span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site">
-    <div class="container row">
-      <a href="#home" class="logo" style="font-size:20px"><span class="logo-mark" style="width:32px;height:32px"><i class="fa-solid fa-user-tie"></i></span>job<span class="pick">pick</span></a>
-      <span>팀 구성: 박미금(조장) · 이오리 · 김모란 · 홍기흥</span>
-      <span>© 2026 jobpick · 공고 데이터는 각 공공 API 제공기관의 정책을 따릅니다.</span>
+      <p class="dfoot">카드를 끌거나 ← → 키로 넘겨 보세요 · 서비스 샘플 데이터(가상 기업)</p>
     </div>
-  </footer>
-  <button id="toTop" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
-  <noscript><p style="padding:16px;text-align:center">영상 재생에는 JavaScript가 필요합니다. <a href="assets/video/jobpick_full_10min.mp4" style="color:#19d3a2">10분 영상 바로 보기</a></p></noscript>
+  </div>
+</section>
 
-  <script>
-    /* =====================================================================
-       콘텐츠 설정 — 영상 2개(10분 본편 · 3분 하이라이트)와 장면·기능·링크는
-       이 영역만 수정하면 됩니다.
-       영상 경로는 저장소 상대 경로(assets/…) 또는 외부 URL(https://…mp4) 모두 가능합니다.
-       썸네일(poster) 이미지가 없으면 그라데이션 배너가 자동으로 대체 표시됩니다.
-       ===================================================================== */
-    const VIDEOS = {
-      full: { title: "jobpick 10분 발표 · 시연", src: "assets/video/jobpick_full_10min.mp4", poster: "assets/img/thumb-full.jpg", pills: ["10:00", "발표 + 운영 사이트 시연"] },
-      highlight: { title: "jobpick 3분 하이라이트", src: "assets/video/jobpick_highlight_3min.mp4", poster: "assets/img/thumb-highlight.jpg", pills: ["3:00"] },
-    };
-    /* 영상 챕터 — 실제 영상 타임라인에 맞게 초(t)와 라벨을 수정하세요 */
-    const CHAPTERS = [
-      { t: 0, label: "프로젝트 소개 · 발표" }, { t: 150, label: "아키텍처 · 데이터 파이프라인" },
-      { t: 220, label: "시연 — 공고 매칭·스크랩" }, { t: 300, label: "갭 분석 · 보완 플랜" },
-      { t: 360, label: "자소서 리라이팅" }, { t: 420, label: "모의면접 · 채점" },
-      { t: 480, label: "관리자 · 공고 수집" }, { t: 540, label: "권한 3종 · 보안" }, { t: 575, label: "회고 · 마무리" },
-    ];
-    const SCENES = [
-      ["프로젝트 한눈에", "0:00"], ["실데이터 수집 파이프라인", "0:20"], ["매칭 → 갭 → 리라이팅", "0:50"],
-      ["모의면접 실시간 채점", "1:40"], ["권한 3종 · 관리자 콘솔", "2:10"], ["마무리", "2:45"],
-    ];
-    const FEATURES = [
-      { icon: "fa-solid fa-satellite-dish", badge: "RPA", title: "공공 API 공고 수집", t: 480, tags: ["나라일터", "서울 일자리", "경기 잡아바"],
-        desc: "공식 오픈 API만 사용해 서울·경기·인천 개발직 공고를 수집합니다. 소스별 실패를 격리하고 external_id로 중복 없이 upsert합니다." },
-      { icon: "fa-solid fa-crosshairs", badge: "Match", title: "적합도 매칭 카드", t: 220, tags: ["적합도%", "레이더 차트", "소스 배지"],
-        desc: "수집 소스 배지, 적합도%, 마감일이 표시된 카드를 스크랩하고 목표 공고로 설정하면 갭 분석의 기준이 됩니다." },
-      { icon: "fa-solid fa-chart-column", badge: "Gap", title: "역량 갭 로드맵", t: 300, tags: ["요구역량 집계", "주차별 플랜"],
-        desc: "Pick한 공고들이 공통으로 요구하는 역량을 빈도순으로 집계하고, 부족 역량별 주차별 보완 계획을 제시합니다." },
-      { icon: "fa-solid fa-pen-nib", badge: "Rewrite", title: "자소서 리라이팅", t: 360, tags: ["원문 vs 제안", "키워드 반영률"],
-        desc: "목표 공고 키워드가 반영된 문항별 AI 제안을 원문과 나란히 비교하고, 수락하면 서류 적합도가 올라갑니다." },
-      { icon: "fa-solid fa-comments", badge: "Rehearse", title: "페르소나 모의면접", t: 420, tags: ["3종 면접관", "꼬리 질문", "즉시 채점"],
-        desc: "인사 담당·현업 팀장·압박 면접관 중 골라 채팅으로 답변하면 점수와 피드백이 즉시 나오고, 저점이면 꼬리 질문이 이어집니다." },
-      { icon: "fa-solid fa-shield-halved", badge: "Auth", title: "권한 3종 분리", t: 540, tags: ["USER", "TEST_ADMIN", "ADMIN"],
-        desc: "일반 회원·읽기 전용 테스트 관리자·정식 관리자를 분리하고, 관리자 로그인은 환경 변수 계정 + 5회 실패 잠금입니다." },
-    ];
-    const LINKS = [
-      { icon: "fa-solid fa-rocket", title: "라이브 서비스", sub: "jobpick.onrender.com", href: "https://jobpick.onrender.com" },
-      { icon: "fa-solid fa-flask", title: "Demo (Netlify)", sub: "jobpick.netlify.app", href: "https://jobpick.netlify.app" },
-      { icon: "fa-solid fa-code", title: "API 문서 (Swagger)", sub: "jobpick-api.onrender.com/docs", href: "https://jobpick-api.onrender.com/docs" },
-      { icon: "fa-brands fa-github", title: "GitHub 저장소", sub: "github.com/fsclass-n/jobpick", href: "https://github.com/fsclass-n/jobpick" },
-      { icon: "fa-solid fa-file-lines", title: "요구사항 명세서", sub: "docs/산출물/요구사항_명세서.md", href: "https://github.com/fsclass-n/jobpick/blob/main/docs/%EC%82%B0%EC%B6%9C%EB%AC%BC/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD_%EB%AA%85%EC%84%B8%EC%84%9C.md" },
-      { icon: "fa-solid fa-folder-open", title: "산출물 · 진행일지", sub: "docs/", href: "https://github.com/fsclass-n/jobpick/tree/main/docs" },
-    ];
-    const NAV = [
-      { href: "#why", label: "문제", icon: "fa-solid fa-circle-question" },
-      { href: "#video", label: "발표 영상", icon: "fa-solid fa-circle-play" },
-      { href: "#journey", label: "Pick 여정", icon: "fa-solid fa-route" },
-      { href: "#features", label: "핵심 기능", icon: "fa-solid fa-cubes" },
-      { href: "#log", label: "결정 로그", icon: "fa-solid fa-bug-slash" },
-      { href: "#links", label: "링크", icon: "fa-solid fa-link" },
-    ];
+<!-- ================= 02 서류 · 문제 정의 ================= -->
+<section class="sec" id="why" data-stage>
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">Why</span><h2>정보는 넘치는데,<br />합격까지의 거리는 줄지 않아요.</h2>
+    <p class="lead">공고를 모으는 일도, 내 자소서가 맞는지 따져 보는 일도 구직자가 직접 하고 있어요. 그래서 수집은 자동화하고, 분석은 다음 행동으로 이어지게 설계했어요.</p></div>
+    <div class="why-grid">
+      <div class="tile big reveal"><div><span class="no">01</span><h3>흩어진 공고</h3><p>포털, 공공기관, 지자체 사이트에 공고가 나뉘어 있어서 모으는 것부터 수동 노동이에요.</p></div>
+        <div class="srcs"><span>나라일터</span><span>서울 일자리플러스</span><span>경기 잡아바</span><span>사람인</span><span>워크넷</span><span>HRD-Net</span></div></div>
+      <div class="tile reveal"><span class="no">02</span><h3>근거 없는 자소서</h3><p>내 자소서가 이 공고에 얼마나 맞는지는 감으로만 판단해요.</p></div>
+      <div class="tile reveal"><span class="no">03</span><h3>행동 없는 점수</h3><p>점수만 알려 주고 “그래서 무엇을 보완해야 하는지”는 알려 주지 않아요.</p></div>
+    </div>
+    <div class="answer reveal">jobpick의 답 <i>→</i> 자동 수집 <i>→</i> 부족 역량 진단 <i>→</i> 보완 행동</div>
+  </div>
+</section>
 
-    /* ---------- 인라인 플레이어: 썸네일 자리에서 바로 재생 ---------- */
-    const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-    let active = null;
-    function createPlayer(el, item) {
-      el.innerHTML = `
-        <button class="thumb" type="button" aria-label="${item.title} 재생">
-          <span class="thumb-title">${item.title}</span>
-          <img src="${item.poster}" alt="" loading="lazy" decoding="async" onerror="this.remove()" />
-          <span class="play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
-          <span class="label">${item.pills.map((p, i) => `<span class="pill ${i === 0 ? "t" : ""}">${p}</span>`).join("")}</span>
-        </button>
-        <span class="spinner" aria-hidden="true"></span>
-        <button class="close" type="button" aria-label="영상 닫기"><i class="fa-solid fa-xmark"></i></button>
-        <div class="endcap"><div><p><b>재생이 끝났습니다</b></p><div class="row">
-          <button class="btn btn-mint" type="button" data-act="replay"><i class="fa-solid fa-rotate-right"></i>다시 재생</button>
-          <button class="btn btn-ghost" type="button" data-act="back">썸네일로</button></div></div></div>
-        <div class="err"><div><p><b>영상을 불러오지 못했습니다</b><br /><small style="color:var(--muted)">${item.src}</small></p><div class="row"><a class="btn btn-ghost" href="${item.src}" target="_blank" rel="noopener">파일 직접 열기</a></div></div></div>`;
-      let video = null;
-      const player = {
-        play(at = 0) {
-          if (active && active !== player) active.reset();
-          active = player;
-          el.classList.remove("ended", "failed");
-          if (!video) {
-            const v = (video = document.createElement("video"));
-            Object.assign(v, { controls: true, playsInline: true, preload: "auto", src: item.src });
-            v.setAttribute("playsinline", ""); v.setAttribute("aria-label", item.title);
-            el.appendChild(v); el.classList.add("loading");
-            v.addEventListener("loadedmetadata", () => { v.currentTime = at; v.play().catch(() => {}); }, { once: true });
-            v.addEventListener("playing", () => el.classList.remove("loading"));
-            v.addEventListener("waiting", () => el.classList.add("loading"));
-            v.addEventListener("timeupdate", () => { if (video === v && player.onTime) player.onTime(v.currentTime); });
-            v.addEventListener("ended", () => el.classList.add("ended"));
-            v.addEventListener("error", () => { el.classList.remove("loading"); el.classList.add("failed"); });
-          } else { video.currentTime = at; video.play().catch(() => {}); }
-          requestAnimationFrame(() => el.classList.add("playing"));
-        },
-        seek(t) { if (!video) return player.play(t); el.classList.remove("ended"); video.currentTime = t; video.play().catch(() => {}); },
-        reset() { if (video) { video.pause(); video.remove(); video = null; } el.classList.remove("playing", "ended", "failed", "loading"); if (active === player) active = null; },
-      };
-      el.querySelector(".thumb").addEventListener("click", () => player.play());
-      el.querySelector(".close").addEventListener("click", () => player.reset());
-      el.addEventListener("click", (e) => { const a = e.target.closest("[data-act]")?.dataset.act; if (a === "replay") player.play(0); if (a === "back") player.reset(); });
-      return player;
-    }
+<!-- ================= 03 면접장 · 발표 영상 ================= -->
+<section class="sec" id="video" data-stage>
+  <div class="wrap reveal">
+    <span class="kicker">Online Presentation</span>
+    <h2>면접장 — 10분 발표·시연</h2>
+    <p class="lead">PPT 발표 3분과 운영 사이트 시연 7분. 일반 사용자와 테스트 관리자를 각각 로그인해 차이를 비교해요. 썸네일을 누르면 이 자리에서 바로 재생돼요.</p>
+  </div>
+  <div class="stagewrap">
+    <div>
+      <div class="vbox" id="vFull" data-key="full"></div>
+      <div class="vcap"><span id="vFullCap"></span><span>발표 김모란 · 내레이션은 합성 음성</span></div>
+    </div>
+    <aside class="chap reveal"><h3>챕터 · 클릭하면 해당 장면으로</h3><ol id="chapters"></ol></aside>
+  </div>
+  <div class="hl reveal">
+    <div class="hlcard">
+      <div class="vbox" id="vHl" data-key="highlight"></div>
+      <div><span class="pill">1차 면접 요약 · 3:05</span><h3>3분 하이라이트</h3><p>덱 스와이프, 갭 로드맵, 일반 사용자 차단과 테스트 관리자 읽기 전용, 권한 비교표까지 핵심 장면만 이었어요.</p></div>
+    </div>
+  </div>
+  <p class="vnote">두 영상은 모두 10분 본편에서 잘라 만들었어요. 영상이 재생되지 않으면 <a href="assets/video/jobpick_full_10min.mp4" style="color:var(--mint);text-decoration:underline">10분 영상 파일</a>을 직접 열어 보세요.</p>
+</section>
 
-    const featured = createPlayer(document.getElementById("featured"), VIDEOS.full);
-    createPlayer(document.getElementById("highlight"), VIDEOS.highlight);
-    const chap = document.getElementById("chapters");
-    chap.innerHTML = CHAPTERS.map((c) => `<button type="button" data-t="${c.t}"><span class="t">${fmt(c.t)}</span><span class="dots"></span><span class="n">${c.label}</span></button>`).join("");
-    const goTo = (t) => { featured.seek(t); document.getElementById("featured").scrollIntoView({ behavior: "smooth", block: "center" }); };
-    chap.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) goTo(+b.dataset.t); });
-    featured.onTime = (t) => { let idx = 0; CHAPTERS.forEach((c, i) => { if (t >= c.t) idx = i; }); chap.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === idx)); };
+<!-- ================= 04 과제 · Pick 여정 ================= -->
+<section class="sec" id="journey" data-stage>
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">Pick Journey</span><h2>한 줄의 점수가 아니라,<br />네 단계의 여정.</h2>
+    <p class="lead">단계마다 흩어지는 결과를 <b>Pick Score</b> 하나로 모아요. 오늘 무엇을 하면 몇 점이 오르는지가 바로 보여요.</p></div>
+    <div class="jrail" id="jrail"></div>
+    <div class="score reveal">
+      <h3>Pick Score = 적합도 50 + 역량 커버리지 30 + 면접 준비도 20 <small>단계 카드에 마우스를 올려 보세요</small></h3>
+      <div class="sbar" id="sbar"><div class="s1">50<small>서류 적합도</small></div><div class="s2">30<small>역량 커버리지</small></div><div class="s3">20<small>면접 준비도</small></div></div>
+      <p>합격선은 80점. 리라이팅에서 제안을 수락하면 적합도가, 갭 로드맵 항목을 완료하면 커버리지가, 모의면접 답변 점수는 면접 준비도에 반영돼요. (가중치는 샘플 데이터 검증 후 조정 예정)</p>
+    </div>
+  </div>
+</section>
 
-    document.getElementById("scenes").innerHTML = SCENES.map(([n, t]) => `<li>${n}<span>${t}</span></li>`).join("");
-    document.getElementById("featGrid").innerHTML = FEATURES.map((f, i) => `
-      <article class="feat reveal ${["", "d1", "d2"][i % 3]}">
-        <div class="top"><span class="ic"><i class="${f.icon}"></i></span><span class="badge">${f.badge}</span></div>
-        <h3>${f.title}</h3><p>${f.desc}</p>
-        <div class="tags">${f.tags.map((t) => `<span>${t}</span>`).join("")}</div>
-        <button class="seek" type="button" data-t="${f.t}">영상에서 보기 <span class="mono">${fmt(f.t)}</span> <i class="fa-solid fa-arrow-right"></i></button>
-      </article>`).join("");
-    document.getElementById("featGrid").addEventListener("click", (e) => { const b = e.target.closest(".seek"); if (b) goTo(+b.dataset.t); });
-    document.getElementById("linkGrid").innerHTML = LINKS.map((l, i) => `<a class="lnk reveal ${["", "d1", "d2"][i % 3]}" href="${l.href}" target="_blank" rel="noopener">
-      <span class="ic"><i class="${l.icon}"></i></span><span><b>${l.title}</b><small>${l.sub}</small></span></a>`).join("");
+<!-- ================= 05 수집 파이프라인 ================= -->
+<section class="sec" id="pipeline" data-stage>
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">Collection Pipeline</span><h2>‘긁어오는’ 게 아니라<br />‘연결하는’ 수집.</h2>
+    <p class="lead">고용24 채용정보 목록·상세 API는 개인 신청이 불가능했어요. 크롤링으로 우회하지 않고, 개인이 신청할 수 있는 공식 오픈 API 6종으로 수집원을 다시 설계했어요.</p></div>
+    <div class="pflow reveal">
+      <div class="pcol"><h3>SOURCES</h3><div class="item">나라일터 (공공데이터포털)</div><div class="item">서울 일자리플러스</div><div class="item">경기 잡아바</div><div class="item">사람인 · 워크넷 · HRD-Net</div></div>
+      <div class="parr">→</div>
+      <div class="pcol"><h3>ADAPTER</h3><p>소스마다 어댑터를 따로 두고, 한 곳이 실패해도 나머지는 계속 진행해요.</p><div class="item">API 키가 없으면 ‘미설정’으로 건너뜀</div></div>
+      <div class="parr">→</div>
+      <div class="pcol"><h3>NORMALIZE</h3><p>응답을 공통 Job 스키마로 맞추고 개발직 공고만 걸러요.</p><div class="item">external_id 접두사로 출처 구분</div></div>
+      <div class="parr">→</div>
+      <div class="pcol dbc"><h3 style="color:var(--mint)">UPSERT</h3><p>같은 공고는 갱신, 새 공고만 추가해요.</p><div class="item">관리자 수동 실행</div></div>
+    </div>
+    <div class="sim reveal">
+      <div class="simcard"><h3>같은 공고를 두 번 수집하면?</h3><p>개념 예시예요. 실제 수집 결과가 아니라, external_id로 중복이 어떻게 처리되는지 보여 줘요.</p>
+        <button class="btn btn-mint" id="simBtn">수집 실행</button><p class="tiny" id="simHint" style="color:#8e90b4">버튼을 눌러 보세요.</p></div>
+      <div class="simtab" id="simTab"><div class="empty">아직 수집한 공고가 없어요.</div></div>
+    </div>
+  </div>
+</section>
 
-    /* ---------- 내비게이션 · 모바일 메뉴 ---------- */
-    document.querySelector(".nav-links").innerHTML = NAV.map((n) => `<a href="${n.href}" data-sec="${n.href.slice(1)}">${n.label}</a>`).join("");
-    document.getElementById("drawer").innerHTML = NAV.map((n) => `<a href="${n.href}" data-sec="${n.href.slice(1)}"><i class="${n.icon}"></i>${n.label}</a>`).join("") +
-      `<a class="btn btn-mint" href="#video" style="margin-top:auto;justify-content:center"><i class="fa-solid fa-circle-play"></i>온라인 발표 보기</a>`;
-    const burger = document.getElementById("burger");
-    const setMenu = (open) => { document.body.classList.toggle("menu-open", open); burger.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기"); };
-    burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
-    document.getElementById("drawerBg").addEventListener("click", () => setMenu(false));
-    document.getElementById("drawer").addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
-    addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+<!-- ================= 06 사원증 · 권한 ================= -->
+<section class="sec" id="roles" data-stage>
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">Roles &amp; Security</span><h2>하나의 로그인,<br />서버가 한 번 더 확인하는 세 가지 권한.</h2>
+    <p class="lead">로그인 화면은 하나예요. 이메일로 권한을 판별하고, 프런트 라우트 가드와 서버가 양쪽에서 검사해요.</p></div>
+    <div class="cards3" id="roleCards"></div>
+    <div class="term reveal" id="term"></div>
+  </div>
+</section>
 
-    const header = document.querySelector("header.site"), progress = document.getElementById("progress"), toTop = document.getElementById("toTop");
-    const onScroll = () => { const y = scrollY, h = document.documentElement.scrollHeight - innerHeight; header.classList.toggle("scrolled", y > 8); progress.style.width = `${h > 0 ? (y / h) * 100 : 0}%`; toTop.classList.toggle("show", y > 600); };
-    addEventListener("scroll", onScroll, { passive: true }); onScroll();
-    toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
-    const secObs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) document.querySelectorAll("[data-sec]").forEach((a) => a.classList.toggle("active", a.dataset.sec === en.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
-    NAV.forEach((n) => { const s = document.querySelector(n.href); s && secObs.observe(s); });
-    const revealObs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); revealObs.unobserve(en.target); } }), { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
+<!-- ================= 07 설계 · 아키텍처 ================= -->
+<section class="sec" id="arch" data-stage>
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">Architecture</span><h2>한 저장소, 세 곳으로 배포.</h2>
+    <p class="lead">프런트 두 곳은 같은 빌드이고 환경 변수만 달라요. 데이터베이스는 주소 하나로 SQLite와 TiDB·MySQL이 바뀌어요.</p></div>
+    <div class="arch reveal">
+      <div class="node-box"><h3>CLIENT</h3><div class="n">Netlify<small>데모 프런트</small></div><div class="n">Render Static Site<small>운영 프런트</small></div><div class="n" style="font-family:var(--mono);font-size:12.5px">VITE_API_BASE_URL<small style="font-family:var(--sans)">API 주소는 이 변수 하나로만</small></div></div>
+      <div class="parr">→</div>
+      <div class="node-box api"><h3 style="color:var(--mint)">SERVER · RENDER (DOCKER)</h3><div class="n">FastAPI<small>Auth · Journey · Admin · Collectors</small></div><div class="n">PyJWT 비밀키 2개<small>USER / ADMIN 분리 서명</small></div><div class="n" style="font-family:var(--mono);font-size:12.5px">CORS_ORIGINS<small style="font-family:var(--sans)">두 프런트 도메인만 허용</small></div></div>
+      <div class="parr">→</div>
+      <div class="node-box"><h3>DATA</h3><div class="n">SQLAlchemy 2.0<small>users · jobs</small></div><div class="n">SQLite<small>로컬 개발</small></div><div class="n">TiDB · MySQL<small>운영 · DATABASE_URL로 전환</small></div></div>
+    </div>
+    <div class="cicd reveal"><span class="s">git push</span><i>→</i><span class="s g">GitHub Actions · CI 게이트</span><i>→</i><span class="s">Netlify 빌드</span><span class="s">Render 프런트</span><span class="s">Render API</span>
+      <p>GitHub Secrets 0개. Netlify·Render가 저장소를 직접 연동해 빌드하고, Actions는 <code>compileall → docker build → uvicorn 기동 + /api/health</code>만 확인해요. <code>paths-filter</code>로 바뀐 쪽만 검사해요.</p></div>
+  </div>
+</section>
 
-    /* ---------- 히어로 콘솔: Pick Score 애니메이션 ---------- */
-    const arc = document.getElementById("dialArc"), num = document.getElementById("dialNum"), gap = document.getElementById("dialGap");
-    const SCORE = 56, CIRC = 2 * Math.PI * 50;
-    arc.style.setProperty("--off", CIRC * (1 - SCORE / 100));
-    document.querySelectorAll(".metric .fill, .fbar span").forEach((el) => el.style.width = getComputedStyle(el).getPropertyValue("--w") || el.style.getPropertyValue("--w"));
-    const animateScore = () => {
-      arc.style.strokeDashoffset = CIRC * (1 - SCORE / 100);
-      const t0 = performance.now();
-      const tick = (now) => {
-        const p = Math.min(1, (now - t0) / 1600), e = 1 - Math.pow(1 - p, 3);
-        num.textContent = Math.round(SCORE * e);
-        if (p < 1) requestAnimationFrame(tick); else gap.textContent = `${80 - SCORE}점 남음 · 다음 행동: 부족 역량 보완`;
-      };
-      requestAnimationFrame(tick);
-    };
-    const heroObs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { animateScore(); heroObs.disconnect(); } }), { threshold: 0.4 });
-    heroObs.observe(document.querySelector(".console"));
-  </script>
+<!-- ================= 08 압박 질문 · 기술 결정 ================= -->
+<section class="sec" id="decisions" data-stage>
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">Hard Questions</span><h2>면접관이 물을 법한 질문,<br />미리 답해 봤어요.</h2></div>
+    <div class="qa reveal" id="qa"></div>
+  </div>
+</section>
+
+<!-- ================= 09 첨삭 · 트러블슈팅 ================= -->
+<section class="sec" id="fixes" data-stage>
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">Revision Log</span><h2>증상을 고친 게 아니라,<br />원인을 없앴어요.</h2></div>
+    <div class="fixes" id="fixList"></div>
+  </div>
+</section>
+
+<!-- ================= 10 합격 · 팀 ================= -->
+<section class="sec" id="team" data-stage>
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">Team</span><h2>네 사람, 네 가지 전문 영역.</h2>
+    <p class="lead">규칙과 결정은 말이 아니라 문서로 남겨서, 시간대가 다른 팀원이 같은 실수를 반복하지 않게 했어요. <code style="font-family:var(--mono);font-size:14px">AGENTS.md</code> · 요구사항 명세서 · 일별 작업 기록.</p></div>
+    <div class="team reveal" id="teamList"></div>
+  </div>
+</section>
+
+<section class="final" id="pick" data-stage>
+  <div class="wrap">
+    <div class="big reveal">PICK ✓</div>
+    <h2 class="reveal">합격까지의 거리, 직접 확인해 보세요.</h2>
+    <div class="cta reveal">
+      <a class="btn btn-mint btn-lg" href="https://jobpick.onrender.com" target="_blank" rel="noopener">🚀 라이브 서비스</a>
+      <a class="btn btn-ghost btn-lg" href="#video" data-goto-video>▶ 온라인 발표 보기</a>
+      <a class="btn btn-ghost btn-lg" href="https://jobpick-api.onrender.com/docs" target="_blank" rel="noopener">API 문서</a>
+    </div>
+    <div class="links reveal" id="links"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  jobpick · 교육용 팀 프로젝트 · 박미금 · 김모란 · 홍기흥 · 이오리<br />
+  리라이팅 제안·면접 채점은 API 계약을 먼저 정한 스텁이며, 화면의 공고·지표는 서비스 샘플 데이터입니다. 일부 화면의 인물 사진은 Unsplash 무료 이미지입니다(서비스 푸터에 작가 크레딧 표기).
+</footer>
+
+<noscript><p style="padding:16px;text-align:center;background:#fff">이 페이지의 영상 재생에는 JavaScript가 필요합니다. <a href="assets/video/jobpick_full_10min.mp4" style="color:#0b8a68">10분 영상 바로 보기</a></p></noscript>
+
+<script>
+/* =====================================================================
+   콘텐츠 설정 — 이 영역만 고치면 페이지 내용이 바뀝니다.
+   · 영상/썸네일 경로는 VIDEOS 한 곳에서만 바꿉니다(저장소 상대 경로 또는 https URL).
+   · 챕터 t는 10분 본편 기준 초 단위입니다.
+   ===================================================================== */
+const VIDEOS = {
+  full:      { title: "jobpick 10분 발표 · 시연", src: "assets/video/jobpick_full_10min.mp4",       poster: "assets/img/thumb-full.jpg",      dur: "10:00", size: "720p" },
+  highlight: { title: "jobpick 3분 하이라이트",   src: "assets/video/jobpick_highlight_3min.mp4",   poster: "assets/img/thumb-highlight.jpg", dur: "3:05",  size: "720p" },
+};
+const CHAPTERS = [
+  { t: 0,   label: "발표 — 문제 정의 · Pick 여정 · 아키텍처" },
+  { t: 62,  label: "발표 — 수집 파이프라인 · 알고리즘 · 인증" },
+  { t: 134, label: "발표 — 배포 · 트러블슈팅 · 문서화" },
+  { t: 180, label: "시연 — 오늘의 공고 덱 · 하나의 로그인" },
+  { t: 245, label: "시연 — 공고 매칭 · 레이더" },
+  { t: 280, label: "시연 — 갭 로드맵" },
+  { t: 315, label: "시연 — 리라이팅 · 모의면접 (스텁)" },
+  { t: 380, label: "권한 — 일반 사용자 /admin 차단" },
+  { t: 390, label: "권한 — 테스트 관리자 (읽기 전용)" },
+  { t: 465, label: "권한 — 3종 비교" },
+  { t: 485, label: "권한 — 실제 관리자 (로컬 환경)" },
+  { t: 510, label: "API 문서 · CI" },
+  { t: 540, label: "회고 · 마무리" },
+];
+const DECK = [
+  { co: "한빛데이터", title: "데이터 분석가 (신입)", meta: "서울 · 공공데이터포털", fit: 79, have: 4, total: 5, tags: ["Python", "SQL", "Tableau"] },
+  { co: "누리금융",   title: "BI 엔지니어",          meta: "서울 · 서울 열린데이터", fit: 66, have: 3, total: 5, tags: ["SQL", "Python", "Power BI"] },
+  { co: "청솔모빌리티", title: "마케팅 데이터 분석",  meta: "경기 · 공공데이터포털", fit: 65, have: 3, total: 5, tags: ["SQL", "GA4", "Tableau"] },
+  { co: "대한물류",   title: "수요예측 분석가",      meta: "부산 · 나라일터",       fit: 71, have: 4, total: 5, tags: ["Python", "SQL", "Excel"] },
+];
+const JOURNEY = [
+  { n: "01", name: "Match", desc: "공고별 적합도와 합격선(80)까지 남은 거리를 5축 레이더로 보여 줘요.", img: "assets/img/shot-match_picked.jpg", t: 245, seg: "s1" },
+  { n: "02", name: "Gap", desc: "Pick한 공고들이 공통으로 요구하는 역량을 빈도순으로 세고, 부족분을 주차별 계획으로 바꿔요.", img: "assets/img/shot-gap.jpg", t: 280, seg: "s2" },
+  { n: "03", name: "Rewrite", desc: "문항별 원문과 제안을 나란히 보고, 수락하면 서류 적합도에 반영돼요.", img: "assets/img/shot-rewrite.jpg", t: 315, seg: "s1", stub: true },
+  { n: "04", name: "Rehearse", desc: "면접관 3종 중 하나를 골라 답하면 점수가 나오고, 점수가 낮으면 꼬리 질문이 이어져요.", img: "assets/img/shot-rehearse.jpg", t: 345, seg: "s3", stub: true },
+];
+const SIM = [
+  { id: "narajater:20261125-0412", title: "데이터 기획 (공공)" },
+  { id: "seoul:7f3a91c2", title: "BI 엔지니어" },
+  { id: "saramin:49281733", title: "서버 개발자" },
+];
+const ROLES = [
+  { cls: "t1", tag: "USER", name: "일반 사용자", rows: [["진입", "체험 · 이메일(자동 가입) · 소셜"], ["보이는 메뉴", "공고 매칭 · 갭 로드맵 · 리라이팅 · 모의면접"], ["/admin", "403 · 관리자 권한이 필요합니다", "bad"], ["데이터 변경", "본인 학습 상태만"], ["서명키", "사용자 키 (120분)"]] },
+  { cls: "t2", tag: "TEST_ADMIN", name: "테스트 관리자", rows: [["진입", "로그인 화면의 버튼"], ["보이는 메뉴", "관리자 콘솔 하나"], ["/admin", "4개 탭 모두 조회 가능"], ["데이터 변경", "읽기 전용 · 서버 403", "bad"], ["서명키", "사용자 키"]] },
+  { cls: "t3", tag: "ADMIN", name: "실제 관리자", rows: [["진입", "이메일 + 관리자 비밀번호 · 5회 실패 시 15분 잠금"], ["보이는 메뉴", "관리자 콘솔 하나"], ["/admin", "전체 가능", "good"], ["데이터 변경", "공고 CRUD · 회원 권한 변경", "good"], ["서명키", "관리자 키 (30분)"]] },
+];
+const DECISIONS = [
+  { q: "왜 크롤링 대신 공식 오픈 API였나요?", a: "고용24 채용정보 목록·상세 API는 개인 신청이 불가능했어요. 크롤링으로 우회하는 대신 개인이 신청할 수 있는 공식 API 6종으로 다시 설계했고, 소스별로 실패를 격리하고 키가 없으면 건너뛰어요.", src: "backend/app/collectors.py" },
+  { q: "데이터베이스는 왜 SQLAlchemy로 추상화했나요?", a: "<code>DATABASE_URL</code> 하나로 로컬 SQLite와 운영 TiDB·MySQL이 바뀌어서, 로컬과 운영 코드가 갈라지지 않아요.", src: "backend/app/db.py" },
+  { q: "JWT 비밀키를 왜 둘로 나눴나요?", a: "사용자 키로는 관리자 토큰이 검증되지 않게 하려는 거예요. 두 값이 같으면 서버가 기동을 거부해요. 관리자 로그인은 5번 틀리면 15분 잠겨요.", src: "backend/app/security.py" },
+  { q: "차트를 왜 직접 SVG로 그렸나요?", a: "외부 차트 라이브러리를 쓰지 않아서 번들이 가볍고, 레이더·막대·점수 링이 디자인 토큰(네이비·코랄·민트)과 정확히 맞아요.", src: "frontend/src" },
+  { q: "배포에 GitHub Secrets가 0개인 이유는?", a: "Netlify·Render가 저장소를 직접 연동해 빌드해요. GitHub Actions는 배포가 아니라 CI 게이트만 맡아서 토큰을 저장소에 둘 필요가 없어요.", src: ".github/workflows/deploy.yml" },
+  { q: "리라이팅과 모의면접의 AI는 왜 스텁인가요?", a: "솔직히 아직 Gemini를 연결하지 않았어요. 대신 요청·응답 스키마(<code>/api/rewrite</code>, <code>/api/interview/score</code>)를 먼저 확정해 두었고, 지금 응답은 고정 예시와 키워드·숫자·길이 규칙 채점이에요. 엔진만 바꿔 끼우면 돼요.", src: "backend/app/routers.py" },
+];
+const FIXES = [
+  { h: "화면이 하얗게 되는 버그", before: "버튼을 누르면 화면이 백지가 되고 Ctrl+F5로만 복구", after: "useEffect 정리 함수가 아닌 값을 반환하지 않도록 수정", why: "원인: scrollTo의 반환값을 React가 정리 함수로 오인해 전체가 언마운트. 재발 방지 규칙을 AGENTS.md에 등재." },
+  { h: "로그아웃하면 엉뚱한 페이지로", before: "관리자 로그아웃 후 관리자 로그인 화면으로 이동", after: "이동 후 로그아웃 순서로 교정하고, 가드는 안내 화면으로 변경", why: "원인: 내비게이션과 가드 리다이렉트가 같은 커밋에서 경합. 순서만 바꾸지 않고 경합 자체를 없앴어요." },
+  { h: "막혀 버린 수집원", before: "고용24 채용정보 API를 개인 신청으로 쓸 수 있다고 가정", after: "신청 가능한 공식 API 6종 어댑터로 재설계", why: "크롤링 우회 대신 합법적인 경로를 택하고, 판단 근거를 문서로 남겼어요." },
+  { h: "Render 빌드 실패", before: "Docker 런타임인데 저장소에 Dockerfile 없음", after: "Dockerfile · compose 추가 + CI에 docker build 단계", why: "같은 실패가 다시 나지 않도록 CI가 매번 Docker 빌드를 검증해요." },
+];
+const TEAM = [
+  { name: "박미금", role: "조장 · PM · DevOps", desc: "일정과 배포 파이프라인, 저장소 규칙을 관리해요.", init: "박" },
+  { name: "김모란", role: "Backend · 인증 · ERD", desc: "FastAPI, 권한 3종, OAuth, 데이터 모델을 맡았어요.", init: "김", present: true },
+  { name: "홍기흥", role: "RPA · 데이터 · AI", desc: "공식 오픈 API 수집 어댑터와 데이터 정규화를 맡았어요.", init: "홍" },
+  { name: "이오리", role: "Frontend", desc: "React 화면, 디자인 시스템, 오늘의 공고 덱을 만들었어요.", init: "이" },
+];
+const LINKS = [
+  { title: "라이브 서비스", sub: "jobpick.onrender.com", href: "https://jobpick.onrender.com" },
+  { title: "Demo (Netlify)", sub: "jobpick.netlify.app", href: "https://jobpick.netlify.app" },
+  { title: "API 문서 (Swagger)", sub: "jobpick-api.onrender.com/docs", href: "https://jobpick-api.onrender.com/docs" },
+  { title: "GitHub 저장소", sub: "github.com/fsclass-n/jobpick", href: "https://github.com/fsclass-n/jobpick" },
+  { title: "요구사항 명세서", sub: "docs/산출물/요구사항_명세서.md", href: "https://github.com/fsclass-n/jobpick/blob/main/docs/%EC%82%B0%EC%B6%9C%EB%AC%BC/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD_%EB%AA%85%EC%84%B8%EC%84%9C.md" },
+  { title: "발표 PPT", sub: "docs/프로젝트_발표자료.pptx", href: "https://github.com/fsclass-n/jobpick/blob/main/docs/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8_%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C.pptx" },
+];
+const STAGES = [
+  ["home", "접수"], ["why", "서류"], ["video", "면접장"], ["journey", "과제"], ["pipeline", "수집"],
+  ["roles", "사원증"], ["arch", "설계"], ["decisions", "압박 질문"], ["fixes", "첨삭"], ["team", "합격"],
+];
+
+/* ========================== 렌더링 · 동작 ========================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+
+/* --- 정적 콘텐츠 --- */
+$("#teamChips").innerHTML = TEAM.map(m => `<span><b>${m.name}</b> ${m.role.split(" · ")[0]}</span>`).join("");
+$("#chapters").innerHTML = CHAPTERS.map((c, i) => `<li><button data-i="${i}" data-t="${c.t}"><b>${mmss(c.t)}</b><span>${c.label}</span></button></li>`).join("");
+$("#jrail").innerHTML = JOURNEY.map(s => `
+  <article class="step reveal" data-seg="${s.seg}">
+    <div class="node">${s.n}</div>
+    <h3>${s.name}${s.stub ? '<span class="stub">스텁 · API 계약 확정</span>' : ""}</h3>
+    <img class="shot" src="${s.img}" alt="${s.name} 화면" loading="lazy" />
+    <p>${s.desc}</p>
+    <a class="go" href="#video" data-chapter="${s.t}">영상에서 보기 ▸ ${mmss(s.t)}</a>
+  </article>`).join("");
+$("#roleCards").innerHTML = ROLES.map(r => `
+  <article class="idcard ${r.cls} reveal"><span class="tag">${r.tag}</span><h3>${r.name}</h3>
+    <dl>${r.rows.map(([k, v, c]) => `<div><dt>${k}</dt><dd class="${c || ""}">${v}</dd></div>`).join("")}</dl></article>`).join("");
+$("#term").innerHTML =
+  `<span class="c"># 일반 사용자 토큰으로 관리자 API</span><br><span class="k">GET</span> /api/admin/users → <span class="e">403</span> "관리자 권한이 필요합니다."<br>` +
+  `<span class="c"># 테스트 관리자 토큰으로 변경 요청 (버튼을 우회해도)</span><br><span class="k">PATCH</span> /api/admin/users/{email} → <span class="e">403</span> "테스트 관리자는 읽기 전용입니다. 데이터 변경이 차단되었습니다."`;
+$("#qa").innerHTML = DECISIONS.map((d, i) => `<details ${i === 0 ? "open" : ""}><summary><span class="q">Q${i + 1}</span>${d.q}</summary><div class="ans">${d.a}<span class="src">↳ ${d.src}</span></div></details>`).join("");
+$("#fixList").innerHTML = FIXES.map((f, i) => `
+  <article class="fix reveal"><span class="no">FIX ${String(i + 1).padStart(2, "0")}</span><h3>${f.h}</h3>
+    <div class="before"><span class="lab">수정 전</span><s>${f.before}</s></div>
+    <div class="after"><span class="lab">수정 후</span><span>${f.after}</span></div><p class="why">${f.why}</p></article>`).join("");
+$("#teamList").innerHTML = TEAM.map(m => `<article class="biz">${m.present ? '<span class="present">영상 발표</span>' : ""}<div class="av">${m.init}</div><h3>${m.name}</h3><div class="role">${m.role}</div><p>${m.desc}</p></article>`).join("");
+$("#links").innerHTML = LINKS.map(l => `<a href="${l.href}" target="_blank" rel="noopener"><b>${l.title}</b><small>${l.sub}</small></a>`).join("");
+
+/* --- 채용 단계 레일 / 칩 --- */
+$("#rail").innerHTML = STAGES.map(([id, l], i) => `<a href="#${id}" data-id="${id}"><i></i><span>${String(i + 1).padStart(2, "0")} ${l}</span></a>`).join("");
+$("#chips").innerHTML = STAGES.map(([id, l], i) => `<a href="#${id}" data-id="${id}">${l}</a>`).join("");
+const stageIds = STAGES.map(s => s[0]);
+function setStage(id) {
+  const idx = stageIds.indexOf(id);
+  $$("#rail a, #chips a").forEach(a => {
+    const i = stageIds.indexOf(a.dataset.id);
+    a.classList.toggle("on", i === idx); a.classList.toggle("done", i < idx);
+  });
+  const chip = $(`#chips a[data-id="${id}"]`);
+  if (chip && getComputedStyle($("#chips")).display !== "none") chip.scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+}
+const stageIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setStage(e.target.id === "pick" ? "team" : e.target.id); }), { rootMargin: "-45% 0px -50% 0px" });
+stageIds.concat("pick").forEach(id => { const el = document.getElementById(id); if (el) stageIO.observe(el); });
+setStage("home");
+
+/* --- 합격 거리 게이지 (스크롤 = 지원 단계) --- */
+const hud = $("#hud"), fill = $("#hudFill"), scoreEl = $("#score"), hudScore = $("#hudScore");
+let raf = 0;
+function updateHud() {
+  raf = 0;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+  const score = Math.round(p * 100);
+  fill.style.width = (p * 100) + "%";
+  const pass = score >= 80;
+  hud.classList.toggle("pass", pass); hudScore.classList.toggle("pass", pass);
+  scoreEl.textContent = p > 0.985 ? "PICK ✓" : score;
+  scoreEl.style.minWidth = p > 0.985 ? "5ch" : "2ch";
+}
+addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(updateHud); }, { passive: true });
+addEventListener("resize", updateHud); updateHud();
+
+/* --- 스크롤 등장 --- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+$$(".reveal").forEach(el => io.observe(el));
+
+/* --- 햄버거 · 드로어 --- */
+const burger = $("#burger"), drawer = $("#drawer");
+function toggleDrawer(open) {
+  const o = open ?? !drawer.classList.contains("open");
+  drawer.classList.toggle("open", o); burger.classList.toggle("open", o);
+  burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "메뉴 닫기" : "메뉴 열기");
+  drawer.setAttribute("aria-hidden", !o); document.body.style.overflow = o ? "hidden" : "";
+}
+burger.addEventListener("click", () => toggleDrawer());
+$("#scrim").addEventListener("click", () => toggleDrawer(false));
+$$("#drawer a").forEach(a => a.addEventListener("click", () => toggleDrawer(false)));
+addEventListener("keydown", e => { if (e.key === "Escape") toggleDrawer(false); });
+
+/* --- 오늘의 공고 덱 --- */
+(function deckInit() {
+  const deck = $("#deck"), done = $("#ddone");
+  const cards = DECK.map((d, i) => {
+    const el = document.createElement("div");
+    el.className = "dcard"; el.dataset.pos = Math.min(i, 3);
+    const left = 80 - d.fit;
+    el.innerHTML = `<span class="stamp pick">PICK</span><span class="stamp pass">PASS</span>
+      <div class="top"><div class="logo-sq">${d.co[0]}</div><span class="badge">샘플</span></div>
+      <h3>${d.title}</h3><div class="meta">${d.co} · ${d.meta}</div>
+      <div class="fit"><div class="ring ${d.fit >= 80 ? "ok" : ""}"><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" style="stroke-dashoffset:${(113.1 * (1 - d.fit / 100)).toFixed(1)}"/></svg><b>${d.fit}</b></div>
+      <p>요구역량 ${d.total}개 중 <b>${d.have}개</b>를 이미 갖추고 있어요.<br>${left > 0 ? `합격선까지 <b>${left}점</b>` : "<b>합격선 도달</b>"}</p></div>
+      <div class="tags">${d.tags.map(t => `<span>✓ ${t}</span>`).join("")}</div>`;
+    deck.insertBefore(el, done);
+    return el;
+  });
+  let order = DECK.map((_, i) => i), hist = [], picks = 0, passes = 0;
+  const bPass = $("#bPass"), bPick = $("#bPick"), bUndo = $("#bUndo");
+  function layout() {
+    cards.forEach((el, idx) => { if (!order.includes(idx)) el.dataset.pos = "gone"; });
+    order.forEach((idx, p) => { const el = cards[idx]; el.dataset.pos = Math.min(p, 3); el.style.display = ""; if (p > 0) { el.style.transform = ""; el.style.opacity = ""; } });
+    $("#deckCount").textContent = order.length ? `오늘의 공고 ${DECK.length - order.length + 1} / ${DECK.length}` : `오늘의 공고 ${DECK.length} / ${DECK.length}`;
+    $("#deckStat").textContent = `Pick ${picks} · Pass ${passes}`;
+    bUndo.disabled = !hist.length; bPass.disabled = bPick.disabled = !order.length;
+    const fin = !order.length; done.classList.toggle("show", fin);
+    if (fin) $("#ddoneTxt").textContent = `Pick ${picks}건 · Pass ${passes}건. 이 공고들로 갭 로드맵을 만들어요. 서비스에서는 여기서 부족한 역량이 나와요.`;
+  }
+  function decide(dir) {
+    if (!order.length) return;
+    const idx = order[0], el = cards[idx];
+    el.classList.remove("drag");
+    el.style.transition = reduce ? "none" : "transform .38s cubic-bezier(.2,.8,.2,1), opacity .38s";
+    el.style.transform = `translateX(${dir * 560}px) rotate(${dir * 18}deg)`; el.style.opacity = "0";
+    hist.push({ idx, dir }); order.shift(); dir > 0 ? picks++ : passes++;
+    setTimeout(() => { if (!order.includes(idx)) el.style.display = "none"; }, reduce ? 0 : 380);
+    layout();
+  }
+  function undo() {
+    const h = hist.pop(); if (!h) return;
+    const el = cards[h.idx]; el.style.transition = "none"; el.style.transform = ""; el.style.opacity = ""; el.style.display = "";
+    el.querySelectorAll(".stamp").forEach(s => s.style.opacity = 0);
+    h.dir > 0 ? picks-- : passes--; order.unshift(h.idx);
+    requestAnimationFrame(() => { el.style.transition = ""; layout(); });
+  }
+  bPass.onclick = () => decide(-1); bPick.onclick = () => decide(1); bUndo.onclick = undo;
+  deck.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); decide(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); decide(-1); }
+    else if (e.key === "Backspace") { e.preventDefault(); undo(); }
+  });
+  /* 드래그 */
+  let drag = null;
+  deck.addEventListener("pointerdown", e => {
+    const el = e.target.closest(".dcard"); if (!el || el.dataset.pos !== "0" || !order.length) return;
+    drag = { el, x: e.clientX, dx: 0 }; el.classList.add("drag"); el.setPointerCapture(e.pointerId); deck.focus({ preventScroll: true });
+  });
+  deck.addEventListener("pointermove", e => {
+    if (!drag) return;
+    drag.dx = e.clientX - drag.x;
+    drag.el.style.transform = `translateX(${drag.dx}px) rotate(${drag.dx / 18}deg)`;
+    const a = Math.min(1, Math.abs(drag.dx) / 90);
+    $(".stamp.pick", drag.el).style.opacity = drag.dx > 0 ? a : 0;
+    $(".stamp.pass", drag.el).style.opacity = drag.dx < 0 ? a : 0;
+  });
+  const end = () => {
+    if (!drag) return; const { el, dx } = drag; drag = null;
+    el.classList.remove("drag");
+    if (Math.abs(dx) > 90) decide(dx > 0 ? 1 : -1);
+    else { el.style.transform = ""; el.querySelectorAll(".stamp").forEach(s => s.style.opacity = 0); }
+  };
+  deck.addEventListener("pointerup", end); deck.addEventListener("pointercancel", end);
+  layout();
+})();
+
+/* --- 영상: 썸네일 → 같은 자리에서 재생 --- */
+const boxes = {};
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+function setupBox(box) {
+  const key = box.dataset.key, v = VIDEOS[key];
+  box.innerHTML = `<img class="poster" src="${v.poster}" alt="${v.title} 썸네일" loading="lazy" />
+    <span class="vdur">${v.dur}</span><span class="vtitle">${v.title}</span>
+    <button class="vplay" aria-label="${v.title} 재생">${PLAY}</button>
+    <div class="vmsg" role="alert">영상을 불러올 수 없어요.<br><a href="${v.src}">영상 파일 직접 열기</a></div>`;
+  const state = { key, box, el: null };
+  boxes[key] = state;
+  $(".vplay", box).addEventListener("click", () => start(state));
+  return state;
+}
+function mount(state) {
+  if (state.el) return state.el;
+  const v = VIDEOS[state.key], el = document.createElement("video");
+  el.controls = true; el.playsInline = true; el.preload = "metadata"; el.poster = v.poster; el.src = v.src;
+  el.setAttribute("aria-label", v.title);
+  el.addEventListener("play", () => { Object.values(boxes).forEach(o => { if (o !== state && o.el && !o.el.paused) o.el.pause(); }); state.box.classList.remove("ended"); });
+  el.addEventListener("ended", () => {
+    state.box.classList.remove("playing"); state.box.classList.add("ended");
+    $(".vplay", state.box).setAttribute("aria-label", "다시 보기");
+    $(".vtitle", state.box).textContent = "다시 보려면 재생 버튼을 누르세요";
+    setActive(-1);
+  });
+  el.addEventListener("error", () => { $(".vmsg", state.box).classList.add("show"); state.box.classList.remove("playing"); });
+  if (state.key === "full") el.addEventListener("timeupdate", () => {
+    let a = -1; CHAPTERS.forEach((c, i) => { if (el.currentTime >= c.t) a = i; }); setActive(a);
+  });
+  state.box.appendChild(el); state.el = el; return el;
+}
+function start(state, t) {
+  const el = mount(state);
+  state.box.classList.add("playing");
+  const go = () => { if (t != null) el.currentTime = t; else if (state.box.classList.contains("ended")) el.currentTime = 0; el.play().catch(() => {}); };
+  if (el.readyState >= 1) go(); else el.addEventListener("loadedmetadata", go, { once: true });
+  $(".vtitle", state.box).textContent = VIDEOS[state.key].title;
+}
+let activeCh = -2;
+function setActive(i) {
+  if (i === activeCh) return; activeCh = i;
+  $$("#chapters button").forEach((b, k) => { b.classList.toggle("on", k === i); if (k === i && matchMedia("(min-width:1101px)").matches) { const ol = $("#chapters"); const top = b.offsetTop - ol.offsetTop; if (top < ol.scrollTop || top > ol.scrollTop + ol.clientHeight - 40) ol.scrollTo({ top: top - 20, behavior: "smooth" }); } });
+}
+$$(".vbox").forEach(setupBox);
+$("#vFullCap").textContent = `${VIDEOS.full.dur} · ${VIDEOS.full.size} · PPT 발표 3분 + 운영 사이트 시연 7분`;
+$$("#chapters button").forEach(b => b.addEventListener("click", () => start(boxes.full, +b.dataset.t)));
+$$("[data-chapter]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); const t = +a.dataset.chapter;
+  scrollToVideo(() => start(boxes.full, t));
+}));
+function scrollToVideo(cb) {
+  const target = $("#vFull");
+  const y = target.getBoundingClientRect().top + scrollY - 110;
+  scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  setTimeout(() => cb ? cb() : $(".vplay", target).focus({ preventScroll: true }), reduce ? 0 : 650);
+}
+$$("[data-goto-video]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); toggleDrawer(false); scrollToVideo(); }));
+
+/* --- Pick 여정: 단계 ↔ 점수 바 연결 --- */
+$$(".step").forEach(s => {
+  const bar = $("#sbar");
+  const on = () => { bar.classList.add("dim"); $("." + s.dataset.seg, bar).classList.add("on"); s.classList.add("hot"); };
+  const off = () => { bar.classList.remove("dim"); $$("div", bar).forEach(d => d.classList.remove("on")); s.classList.remove("hot"); };
+  s.addEventListener("mouseenter", on); s.addEventListener("mouseleave", off); s.addEventListener("focusin", on); s.addEventListener("focusout", off);
+});
+
+/* --- 수집 시뮬레이션 (개념 예시) --- */
+(function sim() {
+  let run = 0; const btn = $("#simBtn"), tab = $("#simTab"), hint = $("#simHint");
+  function draw() {
+    if (!run) { tab.innerHTML = '<div class="empty">아직 수집한 공고가 없어요.</div>'; btn.textContent = "수집 실행"; hint.textContent = "버튼을 눌러 보세요."; return; }
+    const tg = run === 1 ? '<span class="tg new">신규</span>' : '<span class="tg upd">갱신</span>';
+    tab.innerHTML = SIM.map(r => `<div class="row"><span>${r.id}<br><span style="font-family:var(--sans);color:var(--sub)">${r.title}</span></span>${tg}</div>`).join("") +
+      `<div class="sum"><span>${run === 1 ? "신규 3건 · 갱신 0건" : "신규 0건 · 갱신 3건"}</span><span>전체 3건</span></div>`;
+    btn.textContent = run === 1 ? "한 번 더 수집 실행" : "처음으로";
+    hint.textContent = run === 1 ? "같은 공고를 다시 수집하면 어떻게 될까요?" : "중복 없이 전체는 그대로 3건이에요. external_id가 같아서 갱신만 돼요.";
+  }
+  btn.addEventListener("click", () => { run = (run + 1) % 3; draw(); });
+})();
+</script>
 </body>
 </html>
