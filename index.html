@@ -367,7 +367,7 @@ footer.foot{background:#0a0b26;color:#8e90b4;text-align:center;padding:30px 24px
     </nav>
     <span class="hspace"></span>
     <span class="hud-score" id="hudScore" title="스크롤하면 합격까지의 거리가 줄어듭니다"><small>PICK SCORE</small><b id="score">0</b><small>/ 합격선 80</small></span>
-    <a class="btn btn-mint" href="#video" data-goto-video><span aria-hidden="true">▶</span>온라인 발표 보기</a>
+    <a class="btn btn-mint" href="present.html" target="_blank" rel="noopener"><span aria-hidden="true">▶</span>온라인 발표 보기</a>
     <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
   <div class="hud" id="hud" aria-hidden="true"><i id="hudFill"></i><em></em></div>
@@ -382,7 +382,7 @@ footer.foot{background:#0a0b26;color:#8e90b4;text-align:center;padding:30px 24px
     <a class="dl" href="#roles">권한 <span>→</span></a>
     <a class="dl" href="#decisions">기술 결정 <span>→</span></a>
     <a class="dl" href="#team">팀 <span>→</span></a>
-    <a class="btn btn-mint" href="#video" data-goto-video>▶ 온라인 발표 보기</a>
+    <a class="btn btn-mint" href="present.html" target="_blank" rel="noopener">▶ 온라인 발표 보기</a>
     <a class="btn btn-line" href="https://jobpick.onrender.com" target="_blank" rel="noopener">라이브 서비스</a>
   </aside>
 </div>
@@ -400,16 +400,16 @@ footer.foot{background:#0a0b26;color:#8e90b4;text-align:center;padding:30px 24px
       <p class="sub">공식 오픈 API로 채용 공고를 모으고, 카드를 넘기며 고르면 부족한 역량과 보완 순서를 알려 줘요. 점수가 아니라, 합격선까지의 <b style="color:#fff">거리</b>를 줄이는 서비스입니다.</p>
       <div class="cta">
         <a class="btn btn-mint btn-lg" href="https://jobpick.onrender.com" target="_blank" rel="noopener"><span aria-hidden="true">🚀</span>라이브 서비스</a>
-        <a class="btn btn-ghost btn-lg" href="#video" data-goto-video><span aria-hidden="true">▶</span>온라인 발표 보기</a>
+        <a class="btn btn-ghost btn-lg" href="present.html" target="_blank" rel="noopener"><span aria-hidden="true">▶</span>온라인 발표 보기</a>
         <a class="btn btn-ghost btn-lg" href="https://github.com/fsclass-n/jobpick" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <p class="note">무료 서버라 라이브 서비스 첫 접속은 최대 1분 걸릴 수 있어요.</p>
+      <p class="note">무료 서버라 라이브 서비스 첫 접속은 최대 1분 걸릴 수 있어요. · 온라인 발표 보기는 슬라이드 발표 화면(발표 노트·발표자 보기 포함)이고, 발표 영상은 <a href="#video" style="color:var(--mint);text-decoration:underline">여기</a>에서 볼 수 있어요.</p>
       <div class="team-chips" id="teamChips"></div>
     </div>
     <div class="deckwrap">
       <div class="deck-head"><span><b>TODAY'S DECK</b><br /><span id="deckCount">오늘의 공고 1 / 4</span></span><span id="deckStat">Pick 0 · Pass 0</span></div>
       <div class="deck" id="deck" tabindex="0" aria-label="오늘의 공고 카드. 오른쪽 방향키 Pick, 왼쪽 방향키 패스">
-        <div class="ddone" id="ddone"><h3>오늘의 Pick 완료 ✓</h3><p id="ddoneTxt"></p><a class="btn btn-mint" href="#video" data-goto-video>▶ 온라인 발표 보기</a></div>
+        <div class="ddone" id="ddone"><h3>오늘의 Pick 완료 ✓</h3><p id="ddoneTxt"></p><a class="btn btn-mint" href="present.html" target="_blank" rel="noopener">▶ 온라인 발표 보기</a></div>
         <div class="dctrl">
           <button class="pass" id="bPass" aria-label="패스">✕</button>
           <button class="undo" id="bUndo" aria-label="되돌리기" disabled>↩</button>
@@ -553,7 +553,7 @@ footer.foot{background:#0a0b26;color:#8e90b4;text-align:center;padding:30px 24px
     <h2 class="reveal">합격까지의 거리, 직접 확인해 보세요.</h2>
     <div class="cta reveal">
       <a class="btn btn-mint btn-lg" href="https://jobpick.onrender.com" target="_blank" rel="noopener">🚀 라이브 서비스</a>
-      <a class="btn btn-ghost btn-lg" href="#video" data-goto-video>▶ 온라인 발표 보기</a>
+      <a class="btn btn-ghost btn-lg" href="present.html" target="_blank" rel="noopener">▶ 온라인 발표 보기</a>
       <a class="btn btn-ghost btn-lg" href="https://jobpick-api.onrender.com/docs" target="_blank" rel="noopener">API 문서</a>
     </div>
     <div class="links reveal" id="links"></div>
@@ -861,7 +861,6 @@ function scrollToVideo(cb) {
   scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
   setTimeout(() => cb ? cb() : $(".vplay", target).focus({ preventScroll: true }), reduce ? 0 : 650);
 }
-$$("[data-goto-video]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); toggleDrawer(false); scrollToVideo(); }));
 
 /* --- Pick 여정: 단계 ↔ 점수 바 연결 --- */
 $$(".step").forEach(s => {
