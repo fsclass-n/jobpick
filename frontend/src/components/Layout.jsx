@@ -9,6 +9,7 @@ export const NAV = [
   ['/gap', 'Gap', '갭 로드맵'],
   ['/rewrite', 'Rewrite', '리라이팅'],
   ['/rehearse', 'Rehearse', '모의면접'],
+  ['/guide', 'Guide', '활용 가이드'],
 ]
 const ROLE = { USER: ['구직자', 'bg-mint/15 text-[#0b8a68]'], TEST_ADMIN: ['테스트 관리자 · 읽기 전용', 'bg-tie/12 text-tie'], ADMIN: ['관리자', 'bg-navy text-white'] }
 const PROVIDER = { google: 'Google', naver: '네이버', kakao: '카카오' }
@@ -132,7 +133,7 @@ function Header() {
 function Footer() {
   const cols = [
     ['서비스', [['/match', '공고 매칭'], ['/gap', '갭 로드맵'], ['/rewrite', '리라이팅 스튜디오'], ['/rehearse', '모의면접']]],
-    ['고객지원', [['/support', '고객센터'], ['/support', '자주 묻는 질문'], ['/support', '1:1 문의']]],
+    ['고객지원', [['/guide', '활용 가이드'], ['/support', '고객센터'], ['/support', '자주 묻는 질문'], ['/support', '1:1 문의']]],
     ['정책', [['/terms', '이용약관'], ['/privacy', '개인정보처리방침'], ['/privacy', 'AI 데이터 이용 안내']]],
   ]
   const sns = [

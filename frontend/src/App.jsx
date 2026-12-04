@@ -9,6 +9,7 @@ import Rewrite from './pages/Rewrite'
 import Rehearse from './pages/Rehearse'
 import Journey from './pages/Journey'
 import Admin from './pages/Admin'
+import Guide from './pages/Guide'
 
 function UserOnly({ children }) {
   const { role, isAdmin } = useApp()
@@ -48,6 +49,7 @@ export default function App() {
             <Route path="rewrite" element={<UserOnly><Rewrite /></UserOnly>} />
             <Route path="rehearse" element={<UserOnly><Rehearse /></UserOnly>} />
             <Route path="journey" element={<UserOnly><Journey /></UserOnly>} />
+            <Route path="guide" element={<Guide />} />
             <Route path="admin" element={<AdminOnly><Admin /></AdminOnly>} />
             <Route path="support" element={<Info title="고객센터" body="1588-0000 · 평일 10:00–18:00 · help@jobpick.example" />} />
             <Route path="terms" element={<Info title="이용약관" body="서비스 이용약관은 정식 오픈 전 확정됩니다." />} />
